@@ -1,0 +1,1988 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabFlow Dental - Prototipo</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-2: #edf4f7;
+      --ink: #17212b;
+      --muted: #667483;
+      --line: #dbe4ea;
+      --blue: #2563eb;
+      --cyan: #0891b2;
+      --teal: #0f766e;
+      --green: #15803d;
+      --amber: #b45309;
+      --red: #b91c1c;
+      --violet: #6d28d9;
+      --shadow: 0 18px 45px rgba(23, 33, 43, .08);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #eef6f8 0%, var(--bg) 360px);
+      color: var(--ink);
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: #10202d;
+      color: #d9e8ef;
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 4px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 28% 18%, rgba(255,255,255,.9), rgba(255,255,255,0) 28%),
+        linear-gradient(135deg, #38bdf8 0%, #0f766e 58%, #22c55e 100%);
+      color: white;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 28px rgba(8,145,178,.28), inset 0 0 0 1px rgba(255,255,255,.28);
+      overflow: hidden;
+    }
+
+    .brand-mark svg {
+      width: 36px;
+      height: 36px;
+      display: block;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,.18));
+    }
+
+    .brand-word {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .brand strong {
+      display: block;
+      color: white;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: .005em;
+      font-weight: 900;
+    }
+
+    .brand-name {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+      font-family: "Aptos Display", "Segoe UI Variable Display", "Trebuchet MS", system-ui, sans-serif;
+      text-transform: none;
+      color: #ffffff;
+      text-shadow: 0 1px 0 rgba(255,255,255,.1), 0 8px 18px rgba(0,0,0,.18);
+    }
+
+    .brand-name::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      right: 3px;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #67e8f9, #22c55e);
+      opacity: .9;
+    }
+
+    .brand span {
+      display: block;
+      color: #9fb8c6;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #bed3df;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      background: rgba(255,255,255,.1);
+      color: white;
+    }
+
+    .nav-icon {
+      width: 22px;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    .sidebar-note {
+      margin-top: auto;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: rgba(255,255,255,.06);
+      color: #b9cbd5;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 72px;
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 34px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: 0;
+    }
+
+    .topbar p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 9px 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .btn.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: white;
+    }
+
+    .btn.success {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .btn.warning {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: var(--amber);
+    }
+
+    .btn.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: var(--red);
+    }
+
+    .content {
+      padding: 28px 34px 46px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-end;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      max-width: 760px;
+      line-height: 1.45;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-banner {
+      position: relative;
+      min-height: 238px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      background: #123040;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .hero-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12,31,43,.88), rgba(12,31,43,.62) 42%, rgba(12,31,43,.08));
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 560px;
+      padding: 28px;
+      color: white;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(255,255,255,.26);
+      background: rgba(255,255,255,.12);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 750;
+      margin-bottom: 14px;
+    }
+
+    .hero-content h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.08;
+      letter-spacing: 0;
+      max-width: 520px;
+    }
+
+    .hero-content p {
+      margin: 12px 0 18px;
+      color: rgba(255,255,255,.82);
+      line-height: 1.48;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .metrics {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-height: 132px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+      display: block;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 34px;
+      margin: 10px 0 8px;
+      letter-spacing: 0;
+    }
+
+    .metric small {
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .metric .accent {
+      float: right;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 18px;
+    }
+
+    .two-col {
+      grid-template-columns: minmax(0, 1.4fr) minmax(320px, .8fr);
+      margin-top: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-head h3 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .panel-body {
+      padding: 20px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 14px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 5px;
+      border-radius: 999px;
+      background: var(--cyan);
+    }
+
+    .timeline-item strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .alert-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .alert {
+      border: 1px solid #f7d08a;
+      background: #fffbeb;
+      border-radius: var(--radius);
+      padding: 13px;
+      color: #7c4a03;
+      line-height: 1.35;
+    }
+
+    .alert strong {
+      display: block;
+      color: #5f3900;
+      margin-bottom: 3px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .order-compose {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: #314151;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      min-height: 42px;
+      padding: 10px 12px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.14);
+    }
+
+    .upload-zone {
+      border: 1px dashed #9ab1bf;
+      border-radius: var(--radius);
+      background: #f8fbfc;
+      min-height: 118px;
+      padding: 18px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      transition: border-color .2s, background .2s, box-shadow .2s;
+    }
+
+    .upload-zone.is-dragover {
+      background: #eef9fb;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(8,145,178,.14);
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    .upload-cta {
+      width: 100%;
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+    }
+
+    .upload-cta p {
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .upload-help {
+      color: var(--muted);
+      font-size: 12px;
+      max-width: 620px;
+    }
+
+    .attachment-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .preview-card {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-align: left;
+      min-height: 172px;
+      display: grid;
+      grid-template-rows: 104px 1fr;
+    }
+
+    .preview-thumb {
+      background: #eaf2f6;
+      display: grid;
+      place-items: center;
+      color: #496171;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .preview-thumb img {
+      width: 100%;
+      height: 104px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-meta {
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .preview-meta strong {
+      font-size: 13px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .preview-meta span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .remove-file {
+      min-height: 30px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: var(--red);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .share-card {
+      position: sticky;
+      top: 92px;
+    }
+
+    .share-preview {
+      width: 100%;
+      min-height: 310px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fbfc;
+      color: #314151;
+      padding: 13px;
+      resize: vertical;
+      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    .share-hint {
+      margin: 10px 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .share-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: #455565;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .table-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfdfe;
+    }
+
+    .search {
+      max-width: 340px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+      font-size: 14px;
+    }
+
+    th {
+      color: #506070;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      background: #f8fbfc;
+    }
+
+    tr:hover td {
+      background: #fbfdff;
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 750;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .badge.blue { background: #dbeafe; color: #1d4ed8; }
+    .badge.cyan { background: #cffafe; color: #0e7490; }
+    .badge.green { background: #dcfce7; color: #166534; }
+    .badge.amber { background: #fef3c7; color: #92400e; }
+    .badge.red { background: #fee2e2; color: #991b1b; }
+    .badge.violet { background: #ede9fe; color: #5b21b6; }
+    .badge.gray { background: #e5e7eb; color: #374151; }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 18px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info {
+      background: #f8fbfc;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      min-height: 78px;
+    }
+
+    .info span {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .info strong {
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .attachments {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .file-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px;
+      background: #fbfdfe;
+      display: grid;
+      gap: 8px;
+      min-height: 104px;
+    }
+
+    .file-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .messages {
+      display: grid;
+      gap: 12px;
+    }
+
+    .message {
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #f8fbfc;
+      border: 1px solid var(--line);
+    }
+
+    .message.lab {
+      background: #eefaf8;
+      border-color: #bfebe3;
+    }
+
+    .message strong {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .message time {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .message p {
+      margin: 0;
+      color: #415160;
+      line-height: 1.4;
+      font-size: 13px;
+    }
+
+    .status-rail {
+      display: grid;
+      gap: 10px;
+    }
+
+    .status-step {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .step-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #e8eef2;
+      display: grid;
+      place-items: center;
+      color: #5d6d7a;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .status-step.done .step-mark {
+      background: var(--teal);
+      color: white;
+    }
+
+    .status-step.current .step-mark {
+      background: var(--amber);
+      color: white;
+    }
+
+    .status-step strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .status-step span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .lab-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .column {
+      background: #f8fbfc;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      min-height: 520px;
+      padding: 12px;
+    }
+
+    .column h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .work-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 22px rgba(23,33,43,.06);
+      display: grid;
+      gap: 8px;
+    }
+
+    .work-card strong {
+      font-size: 14px;
+    }
+
+    .work-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.35;
+      font-size: 13px;
+    }
+
+    .select-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .select-row select {
+      min-width: 0;
+      flex: 1;
+      min-height: 36px;
+      padding: 7px 8px;
+      font-size: 12px;
+    }
+
+    .mobile-tabs {
+      display: none;
+      padding: 10px 14px;
+      gap: 8px;
+      overflow-x: auto;
+      background: #10202d;
+    }
+
+    .mobile-tabs button {
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      color: white;
+      border-radius: 999px;
+      padding: 8px 11px;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    .mobile-tabs button.active {
+      background: white;
+      color: #10202d;
+      border-color: white;
+      font-weight: 750;
+    }
+
+    @media (max-width: 1100px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .mobile-tabs {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 8;
+        justify-content: space-between;
+        box-shadow: 0 -10px 30px rgba(16,32,45,.22);
+      }
+
+      .topbar {
+        top: 0;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .two-col,
+      .detail-layout,
+      .order-compose {
+        grid-template-columns: 1fr;
+      }
+
+      .share-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding-bottom: 62px;
+      }
+
+      .topbar {
+        height: auto;
+        min-height: 72px;
+        padding: 14px 16px;
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+      }
+
+      .top-actions {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .content {
+        padding: 18px 14px 30px;
+      }
+
+      .hero-banner {
+        min-height: 430px;
+        border-radius: 10px;
+      }
+
+      .hero-banner::before {
+        background: linear-gradient(180deg, rgba(12,31,43,.9), rgba(12,31,43,.58) 54%, rgba(12,31,43,.18));
+      }
+
+      .hero-content {
+        padding: 22px;
+      }
+
+      .hero-content h2 {
+        font-size: 26px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .metrics,
+      .form-grid,
+      .info-grid,
+      .attachments {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .table-wrap {
+        overflow: visible;
+      }
+
+      table {
+        min-width: 0;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      tr {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+        margin: 12px;
+        padding: 12px;
+        box-shadow: 0 8px 22px rgba(23,33,43,.05);
+      }
+
+      td {
+        border-bottom: 0;
+        padding: 8px 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        text-align: right;
+      }
+
+      td::before {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        text-align: left;
+      }
+
+      td:nth-child(1)::before { content: "Paciente"; }
+      td:nth-child(2)::before { content: "Tipo"; }
+      td:nth-child(3)::before { content: "Laboratorio"; }
+      td:nth-child(4)::before { content: "Envio"; }
+      td:nth-child(5)::before { content: "Entrega"; }
+      td:nth-child(6)::before { content: "Estado"; }
+      td:nth-child(7)::before { content: "Prioridad"; }
+      td:nth-child(8)::before { content: ""; }
+
+      td:first-child {
+        display: block;
+        text-align: left;
+        padding-top: 2px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 6px;
+      }
+
+      td:first-child::before {
+        display: none;
+      }
+
+      td:last-child .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .table-tools {
+        display: grid;
+      }
+
+      .search {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-tabs" aria-label="Navegacion movil">
+    <button class="active" data-target="dashboard">Dashboard</button>
+    <button data-target="new-order">Nueva orden</button>
+    <button data-target="works">Trabajos</button>
+    <button data-target="detail">Detalle</button>
+    <button data-target="lab">Laboratorio</button>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img">
+            <path d="M21 13c4.5-2.4 7.8.8 11 .8s6.5-3.2 11-.8c6.3 3.4 6.2 12.2 2.6 18.7-2.4 4.4-3.3 9.5-4.8 14.4-1 3.3-2.5 6.1-5.1 6.1-2.5 0-2.8-4.2-3.7-8.4-.9 4.2-1.2 8.4-3.7 8.4-2.6 0-4.1-2.8-5.1-6.1-1.5-4.9-2.4-10-4.8-14.4C14.8 25.2 14.7 16.4 21 13Z" fill="rgba(255,255,255,.94)"/>
+            <path d="M24.3 20.6c2.5-1.4 4.5.5 7.7.5s5.2-1.9 7.7-.5" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M18 37h8.5l4.3-7.4 5.4 14.8 4.1-7.4H50" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="50" cy="37" r="4.2" fill="#22c55e" stroke="white" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="brand-word">
+          <strong class="brand-name">LabFlow</strong>
+          <span>Clinica + laboratorio</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Secciones principales">
+        <button class="active" data-target="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button data-target="new-order"><span class="nav-icon">＋</span>Nueva orden</button>
+        <button data-target="works"><span class="nav-icon">▦</span>Trabajos</button>
+        <button data-target="detail"><span class="nav-icon">◉</span>Detalle de trabajo</button>
+        <button data-target="lab"><span class="nav-icon">▣</span>Vista laboratorio</button>
+      </nav>
+
+      <div class="sidebar-note">
+        Prototipo visual sin base de datos. Los cambios y botones simulan el recorrido principal para validar la idea con usuarios.
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Dashboard principal</h1>
+          <p id="page-subtitle">Resumen operativo de ordenes, entregas y alertas clinicas.</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn" data-target="works">Ver trabajos</button>
+          <button class="btn primary" data-target="new-order">＋ Nueva orden</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="dashboard" class="view active" data-title="Dashboard principal" data-subtitle="Resumen operativo de ordenes, entregas y alertas clinicas.">
+          <div class="section-head">
+            <div>
+              <h2>Control diario de laboratorio</h2>
+              <p>Una vista simple para saber que esta pendiente, que esta en fabricacion y que requiere accion antes de la proxima atencion del paciente.</p>
+            </div>
+            <button class="btn primary" data-target="new-order">＋ Crear solicitud</button>
+          </div>
+
+          <div class="hero-banner">
+            <img src="assets/dental-lab-banner.webp" alt="Clinica dental moderna con elementos de laboratorio protesico">
+            <div class="hero-content">
+              <span class="hero-kicker">Flujo clinica-laboratorio</span>
+              <h2>Ordenes claras, archivos juntos y seguimiento visible.</h2>
+              <p>Una maqueta pensada para validar el recorrido principal: crear una solicitud, adjuntar antecedentes y compartirla rapidamente con el laboratorio.</p>
+              <div class="hero-actions">
+                <button class="btn primary" data-target="new-order">Crear orden</button>
+                <button class="btn" data-target="works">Revisar trabajos</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid metrics">
+            <article class="metric">
+              <span class="accent" style="background: var(--blue)">▦</span>
+              <span>Trabajos en curso</span>
+              <strong>18</strong>
+              <small>6 con entrega dentro de los proximos 5 dias.</small>
+            </article>
+            <article class="metric">
+              <span class="accent" style="background: var(--amber)">!</span>
+              <span>Pendientes de enviar</span>
+              <strong>4</strong>
+              <small>Borradores con datos clinicos incompletos.</small>
+            </article>
+            <article class="metric">
+              <span class="accent" style="background: var(--cyan)">⚙</span>
+              <span>En fabricacion</span>
+              <strong>9</strong>
+              <small>Casos activos en 3 laboratorios externos.</small>
+            </article>
+            <article class="metric">
+              <span class="accent" style="background: var(--green)">✓</span>
+              <span>Listos para retirar</span>
+              <strong>5</strong>
+              <small>Listos para entrega, retiro o despacho.</small>
+            </article>
+          </div>
+
+          <div class="grid two-col">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Movimiento reciente</h3>
+                <button class="btn" data-target="works">Abrir listado</button>
+              </div>
+              <div class="panel-body timeline">
+                <div class="timeline-item">
+                  <span class="dot" style="background: var(--green)"></span>
+                  <div>
+                    <strong>Corona zirconio - Sofia Morales</strong>
+                    <p>Laboratorio Andes marco el trabajo como listo para retiro.</p>
+                  </div>
+                  <span class="badge green">Listo</span>
+                </div>
+                <div class="timeline-item">
+                  <span class="dot" style="background: var(--amber)"></span>
+                  <div>
+                    <strong>Implante pieza 36 - Carlos Mena</strong>
+                    <p>El laboratorio solicita confirmar torque y archivo STL final.</p>
+                  </div>
+                  <span class="badge amber">Aclaracion</span>
+                </div>
+                <div class="timeline-item">
+                  <span class="dot" style="background: var(--cyan)"></span>
+                  <div>
+                    <strong>Ferula de descarga - Paula Rojas</strong>
+                    <p>Orden recibida y calendarizada para fabricacion.</p>
+                  </div>
+                  <span class="badge cyan">Recibido</span>
+                </div>
+                <div class="timeline-item">
+                  <span class="dot" style="background: var(--blue)"></span>
+                  <div>
+                    <strong>Carillas superiores - Matias Vidal</strong>
+                    <p>Solicitud enviada con fotografias intraorales y color A2.</p>
+                  </div>
+                  <span class="badge blue">Enviado</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="panel">
+              <div class="panel-head">
+                <h3>Alertas de plazo</h3>
+                <span class="badge amber">3 proximas</span>
+              </div>
+              <div class="panel-body alert-list">
+                <div class="alert">
+                  <strong>Entrega manana</strong>
+                  Sofia Morales tiene control clinico el 27/06. Confirmar retiro antes de las 12:00.
+                </div>
+                <div class="alert">
+                  <strong>Falta respuesta clinica</strong>
+                  Carlos Mena lleva 18 horas en estado requiere aclaracion.
+                </div>
+                <div class="alert">
+                  <strong>Borrador sin adjuntos</strong>
+                  Reparacion protesis de Elena Diaz aun no tiene fotografias cargadas.
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="new-order" class="view" data-title="Nueva orden de laboratorio" data-subtitle="Formulario visual para centralizar antecedentes, archivos y fecha requerida.">
+          <div class="section-head">
+            <div>
+              <h2>Crear solicitud para laboratorio</h2>
+              <p>El dentista completa una sola ficha y el laboratorio recibe la informacion ordenada, con archivos y fecha de entrega esperada.</p>
+            </div>
+            <button class="btn" data-target="works">Guardar borrador</button>
+          </div>
+
+          <div class="order-compose">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Datos de la orden</h3>
+              <span class="badge gray">Borrador</span>
+            </div>
+            <div class="panel-body">
+              <form class="form-grid" onsubmit="event.preventDefault(); showToast('Orden enviada al laboratorio'); navigate('works');">
+                <div class="field">
+                  <label for="patient">Nombre del paciente</label>
+                  <input id="patient" value="Sofia Morales" placeholder="Ej: Sofia Morales">
+                </div>
+                <div class="field">
+                  <label for="clinic">Clinica o dentista responsable</label>
+                  <input id="clinic" value="Dra. Valentina Perez - Clinica Providencia">
+                </div>
+                <div class="field">
+                  <label for="lab-dest">Laboratorio destinatario</label>
+                  <select id="lab-dest">
+                    <option>Laboratorio Andes Dental</option>
+                    <option>Protesica Sur</option>
+                    <option>Lab Ceramica Digital</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="work-type">Tipo de trabajo</label>
+                  <select id="work-type">
+                    <option>Corona</option>
+                    <option>Protesis</option>
+                    <option>Carilla</option>
+                    <option>Implante</option>
+                    <option>Ferula</option>
+                    <option>Reparacion</option>
+                    <option>Otro</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tooth">Pieza dental o zona</label>
+                  <input id="tooth" value="Pieza 21">
+                </div>
+                <div class="field">
+                  <label for="material">Material</label>
+                  <select id="material">
+                    <option>Zirconio monolitico</option>
+                    <option>Disilicato de litio</option>
+                    <option>Acrilico</option>
+                    <option>Metal porcelana</option>
+                    <option>Resina</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="color">Color</label>
+                  <input id="color" value="A2 con caracterizacion cervical">
+                </div>
+                <div class="field">
+                  <label for="date">Fecha requerida de entrega</label>
+                  <input id="date" type="date" value="2026-06-30">
+                </div>
+                <div class="field full">
+                  <label for="notes">Observaciones clinicas</label>
+                  <textarea id="notes">Paciente con alta exigencia estetica. Mantener guia incisal segun fotografias. Confirmar ajuste proximal antes de glaseado final.</textarea>
+                </div>
+                <div class="field full">
+                  <label>Adjuntos</label>
+                  <div class="upload-zone" id="uploadZone">
+                    <div class="upload-cta">
+                      <input id="attachmentInput" type="file" multiple accept="image/*,.pdf,.stl,.obj,.zip">
+                      <strong>Adjuntar imagenes o archivos a esta orden</strong>
+                      <p>Haz clic aqui o arrastra archivos. Quedaran visibles dentro del prototipo, asociados a la solicitud, sin enviarse por correo.</p>
+                      <button class="btn" type="button" id="chooseFiles">Seleccionar archivos</button>
+                      <p class="upload-help">Formatos simulados: JPG, PNG, PDF, STL, OBJ y ZIP. Las imagenes muestran vista previa.</p>
+                      <div class="chips">
+                        <span class="chip">Foto clinica</span>
+                        <span class="chip">Radiografia</span>
+                        <span class="chip">Archivo 3D</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="attachment-preview" id="attachmentPreview" aria-live="polite"></div>
+                </div>
+                <div class="field full">
+                  <div class="top-actions">
+                    <button class="btn" type="button" data-target="works">Guardar borrador</button>
+                    <button class="btn primary" type="submit">Enviar al laboratorio</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <aside class="panel share-card">
+            <div class="panel-head">
+              <h3>Solicitud para WhatsApp</h3>
+              <span class="badge green">Lista para compartir</span>
+            </div>
+            <div class="panel-body">
+              <div class="field">
+                <label for="labWhatsapp">WhatsApp del laboratorio</label>
+                <input id="labWhatsapp" inputmode="tel" placeholder="Ej: +56 9 1234 5678">
+              </div>
+              <p class="share-hint">Si dejas el numero vacio, se abrira WhatsApp para elegir contacto.</p>
+              <textarea id="whatsappMessage" class="share-preview" aria-label="Mensaje de solicitud para WhatsApp"></textarea>
+              <p class="share-hint">Este texto se genera con los datos del formulario. Puedes editarlo antes de copiarlo o abrir WhatsApp.</p>
+              <div class="share-actions">
+                <button class="btn primary" type="button" id="shareWhatsApp">Compartir por WhatsApp</button>
+                <button class="btn" type="button" id="copyWhatsApp">Copiar solicitud</button>
+                <button class="btn" type="button" id="refreshWhatsApp">Regenerar texto</button>
+              </div>
+            </div>
+          </aside>
+          </div>
+        </section>
+
+        <section id="works" class="view" data-title="Vista de trabajos" data-subtitle="Listado centralizado de ordenes, estados, prioridades y fechas comprometidas.">
+          <div class="section-head">
+            <div>
+              <h2>Trabajos clinica-laboratorio</h2>
+              <p>La clinica ve todos los casos en un solo lugar, con estado actual y acceso rapido al detalle.</p>
+            </div>
+            <button class="btn primary" data-target="new-order">＋ Nueva orden</button>
+          </div>
+
+          <div class="panel">
+            <div class="table-tools">
+              <input class="search" id="workSearch" placeholder="Buscar paciente, laboratorio o tipo">
+              <div class="top-actions">
+                <span class="badge blue">18 activos</span>
+                <span class="badge amber">4 urgentes</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Paciente</th>
+                    <th>Tipo</th>
+                    <th>Laboratorio</th>
+                    <th>Envio</th>
+                    <th>Entrega estimada</th>
+                    <th>Estado</th>
+                    <th>Prioridad</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="worksTable">
+                  <tr>
+                    <td><strong>Sofia Morales</strong><br><span class="muted">Pieza 21</span></td>
+                    <td>Corona zirconio</td>
+                    <td>Andes Dental</td>
+                    <td>24/06/2026</td>
+                    <td>27/06/2026</td>
+                    <td><span class="badge green">Listo</span></td>
+                    <td><span class="badge amber">Alta</span></td>
+                    <td><button class="btn" data-target="detail">Ver detalle</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Carlos Mena</strong><br><span class="muted">Pieza 36</span></td>
+                    <td>Implante</td>
+                    <td>Ceramica Digital</td>
+                    <td>23/06/2026</td>
+                    <td>02/07/2026</td>
+                    <td><span class="badge amber">Requiere aclaracion</span></td>
+                    <td><span class="badge red">Urgente</span></td>
+                    <td><button class="btn" data-target="detail">Ver detalle</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Paula Rojas</strong><br><span class="muted">Arcada superior</span></td>
+                    <td>Ferula</td>
+                    <td>Protesica Sur</td>
+                    <td>25/06/2026</td>
+                    <td>04/07/2026</td>
+                    <td><span class="badge cyan">Recibido</span></td>
+                    <td><span class="badge gray">Normal</span></td>
+                    <td><button class="btn" data-target="detail">Ver detalle</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Matias Vidal</strong><br><span class="muted">Sector anterior</span></td>
+                    <td>Carillas</td>
+                    <td>Andes Dental</td>
+                    <td>22/06/2026</td>
+                    <td>01/07/2026</td>
+                    <td><span class="badge blue">En fabricacion</span></td>
+                    <td><span class="badge amber">Alta</span></td>
+                    <td><button class="btn" data-target="detail">Ver detalle</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Elena Diaz</strong><br><span class="muted">Protesis inferior</span></td>
+                    <td>Reparacion</td>
+                    <td>Protesica Sur</td>
+                    <td>-</td>
+                    <td>30/06/2026</td>
+                    <td><span class="badge gray">Borrador</span></td>
+                    <td><span class="badge gray">Normal</span></td>
+                    <td><button class="btn" data-target="detail">Ver detalle</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="detail" class="view" data-title="Detalle de un trabajo" data-subtitle="Ficha completa con orden, adjuntos, historial, mensajes y acciones clinicas.">
+          <div class="section-head">
+            <div>
+              <h2>Corona zirconio - Sofia Morales</h2>
+              <p>Orden #LF-2026-0182 enviada a Laboratorio Andes Dental. Proximo hito: retiro y prueba clinica.</p>
+            </div>
+            <div class="top-actions">
+              <button class="btn success" onclick="showToast('Trabajo aprobado')">✓ Aprobar</button>
+              <button class="btn warning" onclick="showToast('Correccion solicitada')">Solicitar correccion</button>
+              <button class="btn primary" onclick="showToast('Marcado como recibido')">Marcar recibido</button>
+            </div>
+          </div>
+
+          <div class="detail-layout">
+            <div class="grid">
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>Informacion completa de la orden</h3>
+                  <span class="badge green">Listo</span>
+                </div>
+                <div class="panel-body info-grid">
+                  <div class="info"><span>Paciente</span><strong>Sofia Morales</strong></div>
+                  <div class="info"><span>Responsable</span><strong>Dra. Valentina Perez</strong></div>
+                  <div class="info"><span>Laboratorio</span><strong>Andes Dental</strong></div>
+                  <div class="info"><span>Tipo de trabajo</span><strong>Corona zirconio</strong></div>
+                  <div class="info"><span>Pieza o zona</span><strong>Pieza 21</strong></div>
+                  <div class="info"><span>Material</span><strong>Zirconio monolitico</strong></div>
+                  <div class="info"><span>Color</span><strong>A2 con caracterizacion</strong></div>
+                  <div class="info"><span>Fecha requerida</span><strong>27/06/2026</strong></div>
+                  <div class="info"><span>Prioridad</span><strong>Alta</strong></div>
+                  <div class="info" style="grid-column: 1 / -1;"><span>Observaciones clinicas</span><strong>Paciente con alta exigencia estetica. Mantener guia incisal segun fotografias. Confirmar ajuste proximal antes de glaseado final.</strong></div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>Adjuntos</h3>
+                  <button class="btn">＋ Agregar archivo</button>
+                </div>
+                <div class="panel-body attachments">
+                  <div class="file-card">
+                    <span class="file-icon">📷</span>
+                    <strong>sonrisa-frontal.jpg</strong>
+                    <span class="muted">Fotografia clinica</span>
+                  </div>
+                  <div class="file-card">
+                    <span class="file-icon">🦷</span>
+                    <strong>escaneo-superior.stl</strong>
+                    <span class="muted">Archivo 3D</span>
+                  </div>
+                  <div class="file-card">
+                    <span class="file-icon">📄</span>
+                    <strong>indicaciones-color.pdf</strong>
+                    <span class="muted">Documento</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>Historial de mensajes</h3>
+                  <button class="btn">Responder</button>
+                </div>
+                <div class="panel-body messages">
+                  <div class="message">
+                    <strong>Clinica Providencia <time>24/06 09:18</time></strong>
+                    <p>Se envia caso con fotografias y escaneo. Favor confirmar fecha de entrega para prueba.</p>
+                  </div>
+                  <div class="message lab">
+                    <strong>Laboratorio Andes <time>24/06 11:42</time></strong>
+                    <p>Orden recibida. Podemos entregar el 27/06 antes del mediodia.</p>
+                  </div>
+                  <div class="message lab">
+                    <strong>Laboratorio Andes <time>26/06 16:05</time></strong>
+                    <p>Corona terminada. Adjuntamos foto de control interno. Lista para retiro.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="panel">
+              <div class="panel-head">
+                <h3>Cambios de estado</h3>
+                <span class="badge green">Al dia</span>
+              </div>
+              <div class="panel-body status-rail">
+                <div class="status-step done">
+                  <span class="step-mark">1</span>
+                  <div><strong>Borrador</strong><span>24/06 - creado por clinica</span></div>
+                </div>
+                <div class="status-step done">
+                  <span class="step-mark">2</span>
+                  <div><strong>Enviado al laboratorio</strong><span>24/06 - solicitud completa</span></div>
+                </div>
+                <div class="status-step done">
+                  <span class="step-mark">3</span>
+                  <div><strong>Recibido por laboratorio</strong><span>24/06 - confirmado</span></div>
+                </div>
+                <div class="status-step done">
+                  <span class="step-mark">4</span>
+                  <div><strong>En fabricacion</strong><span>25/06 - fresado y caracterizacion</span></div>
+                </div>
+                <div class="status-step current">
+                  <span class="step-mark">5</span>
+                  <div><strong>Listo</strong><span>26/06 - preparado para retiro</span></div>
+                </div>
+                <div class="status-step">
+                  <span class="step-mark">6</span>
+                  <div><strong>Entregado</strong><span>Pendiente de recepcion</span></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="lab" class="view" data-title="Vista del laboratorio" data-subtitle="Simulacion del tablero que usa el laboratorio para recibir, actualizar y comentar ordenes.">
+          <div class="section-head">
+            <div>
+              <h2>Tablero del laboratorio</h2>
+              <p>El laboratorio visualiza las ordenes entrantes, cambia estados y deja comentarios de avance que la clinica puede revisar.</p>
+            </div>
+            <button class="btn" onclick="showToast('Comentario publicado para la clinica')">Publicar comentario</button>
+          </div>
+
+          <div class="lab-board">
+            <div class="column">
+              <h3>Entrantes <span class="badge blue">3</span></h3>
+              <article class="work-card">
+                <strong>Ferula - Paula Rojas</strong>
+                <p>Arcada superior. Entrega requerida 04/07.</p>
+                <span class="badge cyan">Recibido</span>
+                <div class="select-row">
+                  <select><option>Recibido por laboratorio</option><option>En fabricacion</option><option>Requiere aclaracion</option></select>
+                </div>
+              </article>
+              <article class="work-card">
+                <strong>Carillas - Matias Vidal</strong>
+                <p>Sector anterior, color A1. Fotografias completas.</p>
+                <span class="badge blue">Enviado</span>
+                <div class="select-row">
+                  <select><option>Enviado al laboratorio</option><option>Recibido por laboratorio</option><option>Requiere aclaracion</option></select>
+                </div>
+              </article>
+            </div>
+
+            <div class="column">
+              <h3>En fabricacion <span class="badge violet">5</span></h3>
+              <article class="work-card">
+                <strong>Implante - Carlos Mena</strong>
+                <p>Falta confirmar torque y STL final antes de avanzar.</p>
+                <span class="badge amber">Requiere aclaracion</span>
+                <textarea placeholder="Comentario al dentista">Necesitamos confirmar torque recomendado y reenviar archivo STL final.</textarea>
+              </article>
+              <article class="work-card">
+                <strong>Protesis - Ramon Silva</strong>
+                <p>Prueba de dientes programada para manana.</p>
+                <span class="badge blue">En fabricacion</span>
+              </article>
+            </div>
+
+            <div class="column">
+              <h3>Control final <span class="badge amber">2</span></h3>
+              <article class="work-card">
+                <strong>Corona - Sofia Morales</strong>
+                <p>Glaseado final completo. Preparar despacho.</p>
+                <span class="badge green">Listo</span>
+                <button class="btn success" onclick="showToast('Clinica notificada: listo para retiro')">Notificar listo</button>
+              </article>
+              <article class="work-card">
+                <strong>Incrustacion - Andres Soto</strong>
+                <p>Control de ajuste proximal pendiente.</p>
+                <span class="badge violet">Revision</span>
+              </article>
+            </div>
+
+            <div class="column">
+              <h3>Entregados <span class="badge green">8</span></h3>
+              <article class="work-card">
+                <strong>Reparacion - Carmen Ruiz</strong>
+                <p>Entregado a recepcion de clinica el 25/06.</p>
+                <span class="badge green">Entregado</span>
+              </article>
+              <article class="work-card">
+                <strong>Corona temporal - Ignacio Leon</strong>
+                <p>Retirado por mensajeria dental.</p>
+                <span class="badge green">Entregado</span>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" style="position: fixed; right: 20px; bottom: 20px; background: #10202d; color: white; padding: 12px 14px; border-radius: 8px; box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); transition: .2s; pointer-events: none; z-index: 20;"></div>
+
+  <script>
+    const titles = document.querySelector('#page-title');
+    const subtitles = document.querySelector('#page-subtitle');
+    const navButtons = document.querySelectorAll('[data-target]');
+    const views = document.querySelectorAll('.view');
+    const toast = document.querySelector('#toast');
+
+    function navigate(target) {
+      views.forEach(view => view.classList.toggle('active', view.id === target));
+      document.querySelectorAll('.nav button, .mobile-tabs button').forEach(button => {
+        button.classList.toggle('active', button.dataset.target === target);
+      });
+
+      const active = document.getElementById(target);
+      if (active) {
+        titles.textContent = active.dataset.title;
+        subtitles.textContent = active.dataset.subtitle;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    navButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const target = button.dataset.target;
+        if (target) navigate(target);
+      });
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
+      window.setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+      }, 1900);
+    }
+
+    const uploadZone = document.querySelector('#uploadZone');
+    const attachmentInput = document.querySelector('#attachmentInput');
+    const chooseFiles = document.querySelector('#chooseFiles');
+    const attachmentPreview = document.querySelector('#attachmentPreview');
+    const attachedFiles = [];
+
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+    }
+
+    function fileKind(file) {
+      if (file.type.startsWith('image/')) return 'Imagen';
+      const extension = file.name.split('.').pop().toUpperCase();
+      return extension || 'Archivo';
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[character]);
+    }
+
+    function renderAttachments() {
+      if (!attachmentPreview) return;
+
+      attachmentPreview.innerHTML = attachedFiles.map((item, index) => {
+        const safeName = escapeHtml(item.file.name);
+        const thumb = item.file.type.startsWith('image/')
+          ? `<img src="${item.url}" alt="Vista previa de ${safeName}">`
+          : `<span>${fileKind(item.file)}</span>`;
+
+        return `
+          <article class="preview-card">
+            <div class="preview-thumb">${thumb}</div>
+            <div class="preview-meta">
+              <strong>${safeName}</strong>
+              <span>${fileKind(item.file)} · ${formatFileSize(item.file.size)}</span>
+              <button class="remove-file" type="button" data-remove-file="${index}">Quitar adjunto</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addFiles(files) {
+      Array.from(files).forEach(file => {
+        attachedFiles.push({
+          file,
+          url: file.type.startsWith('image/') ? URL.createObjectURL(file) : ''
+        });
+      });
+      renderAttachments();
+      updateWhatsAppPreview();
+      if (files.length) showToast(`${files.length} adjunto(s) agregado(s) a la orden`);
+    }
+
+    if (chooseFiles && attachmentInput) {
+      chooseFiles.addEventListener('click', () => attachmentInput.click());
+      uploadZone.addEventListener('click', event => {
+        if (!event.target.closest('button')) attachmentInput.click();
+      });
+      attachmentInput.addEventListener('change', () => {
+        addFiles(attachmentInput.files);
+        attachmentInput.value = '';
+      });
+    }
+
+    if (uploadZone) {
+      ['dragenter', 'dragover'].forEach(eventName => {
+        uploadZone.addEventListener(eventName, event => {
+          event.preventDefault();
+          uploadZone.classList.add('is-dragover');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(eventName => {
+        uploadZone.addEventListener(eventName, event => {
+          event.preventDefault();
+          uploadZone.classList.remove('is-dragover');
+        });
+      });
+
+      uploadZone.addEventListener('drop', event => {
+        addFiles(event.dataTransfer.files);
+      });
+    }
+
+    if (attachmentPreview) {
+      attachmentPreview.addEventListener('click', event => {
+        const removeButton = event.target.closest('[data-remove-file]');
+        if (!removeButton) return;
+
+        const index = Number(removeButton.dataset.removeFile);
+        const [removed] = attachedFiles.splice(index, 1);
+        if (removed && removed.url) URL.revokeObjectURL(removed.url);
+        renderAttachments();
+        updateWhatsAppPreview();
+        showToast('Adjunto quitado de la orden');
+      });
+    }
+
+    const whatsappMessage = document.querySelector('#whatsappMessage');
+    const shareWhatsApp = document.querySelector('#shareWhatsApp');
+    const copyWhatsApp = document.querySelector('#copyWhatsApp');
+    const refreshWhatsApp = document.querySelector('#refreshWhatsApp');
+    const labWhatsapp = document.querySelector('#labWhatsapp');
+    let whatsappManuallyEdited = false;
+    const orderFields = ['patient', 'clinic', 'lab-dest', 'work-type', 'tooth', 'material', 'color', 'date', 'notes']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    function fieldValue(id) {
+      const field = document.getElementById(id);
+      return field ? field.value.trim() : '';
+    }
+
+    function formattedDate(value) {
+      if (!value) return 'Por confirmar';
+      const [year, month, day] = value.split('-');
+      return `${day}/${month}/${year}`;
+    }
+
+    function buildWhatsAppMessage() {
+      const attachments = attachedFiles.length
+        ? `${attachedFiles.length} adjunto(s) cargado(s) en la orden`
+        : 'Adjuntos pendientes de cargar';
+
+      return [
+        'Hola, envio solicitud de laboratorio desde LabFlow:',
+        '',
+        `Paciente: ${fieldValue('patient') || 'Por completar'}`,
+        `Responsable: ${fieldValue('clinic') || 'Por completar'}`,
+        `Laboratorio: ${fieldValue('lab-dest') || 'Por completar'}`,
+        `Trabajo: ${fieldValue('work-type') || 'Por completar'}`,
+        `Pieza / zona: ${fieldValue('tooth') || 'Por completar'}`,
+        `Material: ${fieldValue('material') || 'Por completar'}`,
+        `Color: ${fieldValue('color') || 'Por completar'}`,
+        `Entrega requerida: ${formattedDate(fieldValue('date'))}`,
+        '',
+        `Observaciones: ${fieldValue('notes') || 'Sin observaciones adicionales.'}`,
+        '',
+        `Adjuntos: ${attachments}`,
+        '',
+        'Quedo atento/a a confirmacion de recepcion y fecha estimada.'
+      ].join('\n');
+    }
+
+    function updateWhatsAppPreview(force = false) {
+      if (!whatsappMessage) return;
+      if (whatsappManuallyEdited && !force) return;
+      whatsappMessage.value = buildWhatsAppMessage();
+      whatsappManuallyEdited = false;
+    }
+
+    function whatsAppUrl(text) {
+      const phone = labWhatsapp ? labWhatsapp.value.replace(/[^\d]/g, '') : '';
+      const base = phone ? `https://wa.me/${phone}` : 'https://wa.me/';
+      return `${base}?text=${encodeURIComponent(text)}`;
+    }
+
+    orderFields.forEach(field => {
+      field.addEventListener('input', updateWhatsAppPreview);
+      field.addEventListener('change', updateWhatsAppPreview);
+    });
+
+    if (whatsappMessage) {
+      whatsappMessage.addEventListener('input', () => {
+        whatsappManuallyEdited = true;
+      });
+    }
+
+    if (refreshWhatsApp) {
+      refreshWhatsApp.addEventListener('click', () => {
+        updateWhatsAppPreview(true);
+        showToast('Texto regenerado desde la orden');
+      });
+    }
+
+    if (shareWhatsApp) {
+      shareWhatsApp.addEventListener('click', () => {
+        const text = whatsappMessage.value || buildWhatsAppMessage();
+        window.open(whatsAppUrl(text), '_blank', 'noopener');
+        showToast('Solicitud abierta para compartir por WhatsApp');
+      });
+    }
+
+    if (copyWhatsApp) {
+      copyWhatsApp.addEventListener('click', async () => {
+        const text = whatsappMessage.value || buildWhatsAppMessage();
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Solicitud copiada');
+        } catch {
+          whatsappMessage.focus();
+          whatsappMessage.select();
+          document.execCommand('copy');
+          showToast('Solicitud seleccionada para copiar');
+        }
+      });
+    }
+
+    updateWhatsAppPreview();
+
+    const search = document.querySelector('#workSearch');
+    const rows = document.querySelectorAll('#worksTable tr');
+    if (search) {
+      search.addEventListener('input', () => {
+        const query = search.value.toLowerCase().trim();
+        rows.forEach(row => {
+          row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
+        });
+      });
+    }
+  </script>
+</body>
+</html>
