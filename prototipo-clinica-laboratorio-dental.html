@@ -929,6 +929,71 @@
       gap: 10px;
     }
 
+    .shared-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .shared-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .shared-note {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-radius: var(--radius);
+      padding: 13px;
+      line-height: 1.4;
+      font-size: 13px;
+    }
+
+    .shared-odontogram {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfdfe;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mini-teeth {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-tooth {
+      min-width: 42px;
+      border: 1px solid #b9e5df;
+      background: #ecfdf5;
+      color: #0f5f56;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .lab-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .simulated-link {
+      border: 1px solid var(--line);
+      background: #f8fbfc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #385064;
+      font-size: 12px;
+      word-break: break-all;
+    }
+
     .chips {
       display: flex;
       flex-wrap: wrap;
@@ -1260,6 +1325,7 @@
 
       .two-col,
       .detail-layout,
+      .shared-layout,
       .order-compose {
         grid-template-columns: 1fr;
       }
@@ -1317,7 +1383,8 @@
       .metrics,
       .form-grid,
       .info-grid,
-      .attachments {
+      .attachments,
+      .shared-summary {
         grid-template-columns: 1fr;
       }
 
@@ -1452,8 +1519,8 @@
     <button class="active" data-target="dashboard">Dashboard</button>
     <button data-target="new-order">Nueva orden</button>
     <button data-target="works">Trabajos</button>
-    <button data-target="detail">Detalle</button>
-    <button data-target="lab">Laboratorio</button>
+    <button data-target="shared-order">Orden</button>
+    <button data-target="lab">Lab</button>
   </div>
 
   <div class="app">
@@ -1477,6 +1544,7 @@
         <button class="active" data-target="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
         <button data-target="new-order"><span class="nav-icon">＋</span>Nueva orden</button>
         <button data-target="works"><span class="nav-icon">▦</span>Trabajos</button>
+        <button data-target="shared-order"><span class="nav-icon">□</span>Orden compartible</button>
         <button data-target="detail"><span class="nav-icon">◉</span>Detalle de trabajo</button>
         <button data-target="lab"><span class="nav-icon">▣</span>Vista laboratorio</button>
       </nav>
@@ -1736,19 +1804,20 @@
           </div>
           <aside class="panel share-card">
             <div class="panel-head">
-              <h3>Solicitud para WhatsApp</h3>
-              <span class="badge green">Lista para compartir</span>
+              <h3>Aviso por WhatsApp</h3>
+              <span class="badge blue">Canal de aviso</span>
             </div>
             <div class="panel-body">
               <div class="field">
                 <label for="labWhatsapp">WhatsApp del laboratorio</label>
                 <input id="labWhatsapp" inputmode="tel" placeholder="Ej: +56 9 1234 5678">
               </div>
-              <p class="share-hint">Si dejas el numero vacio, se abrira WhatsApp para elegir contacto.</p>
+              <p class="share-hint">WhatsApp solo avisa. La orden completa vive en LabFlow y se abre desde el link compartible.</p>
               <textarea id="whatsappMessage" class="share-preview" aria-label="Mensaje de solicitud para WhatsApp"></textarea>
-              <p class="share-hint">Este texto se genera con los datos del formulario. Puedes editarlo antes de copiarlo o abrir WhatsApp.</p>
+              <p class="share-hint">El mensaje incluye un resumen breve y un link simulado a la orden completa.</p>
               <div class="share-actions">
                 <button class="btn primary" type="button" id="shareWhatsApp">Compartir por WhatsApp</button>
+                <button class="btn" type="button" data-target="shared-order">Ver orden compartible</button>
                 <button class="btn" type="button" id="copyWhatsApp">Copiar solicitud</button>
                 <button class="btn" type="button" id="refreshWhatsApp">Regenerar texto</button>
               </div>
@@ -1842,6 +1911,94 @@
                 </tbody>
               </table>
             </div>
+          </div>
+        </section>
+
+        <section id="shared-order" class="view" data-title="Orden compartible" data-subtitle="Vista simulada que recibe el laboratorio desde el link enviado por WhatsApp.">
+          <div class="section-head">
+            <div>
+              <h2>Orden compartible para laboratorio</h2>
+              <p>WhatsApp solo avisa. La informacion completa queda registrada y visible en LabFlow para revisar, confirmar o pedir aclaraciones.</p>
+            </div>
+            <button class="btn" data-target="new-order">Editar solicitud</button>
+          </div>
+
+          <div class="shared-layout">
+            <div class="grid">
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>Orden LF-2026-0182</h3>
+                  <span class="badge amber">Pendiente de confirmacion</span>
+                </div>
+                <div class="panel-body">
+                  <div class="shared-note">
+                    Esta es una vista simulada del link que recibiria el laboratorio. No requiere login real en esta etapa.
+                  </div>
+                  <div class="shared-summary" style="margin-top: 14px;">
+                    <div class="info"><span>Paciente</span><strong id="sharedPatient">Sofia Morales</strong></div>
+                    <div class="info"><span>Responsable</span><strong id="sharedClinic">Dra. Valentina Perez - Clinica Providencia</strong></div>
+                    <div class="info"><span>Laboratorio destinatario</span><strong id="sharedLab">Laboratorio Andes Dental</strong></div>
+                    <div class="info"><span>Tipo de trabajo</span><strong id="sharedWorkType">Corona</strong></div>
+                    <div class="info"><span>Pieza / zona</span><strong id="sharedTooth">Pieza 21</strong></div>
+                    <div class="info"><span>Material</span><strong id="sharedMaterial">Zirconio monolitico</strong></div>
+                    <div class="info"><span>Color</span><strong id="sharedColor">A2 con caracterizacion cervical</strong></div>
+                    <div class="info"><span>Fecha requerida</span><strong id="sharedDate">30/06/2026</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>Pieza / zona y odontograma</h3>
+                  <span class="badge blue" id="sharedTeethCount">1 pieza</span>
+                </div>
+                <div class="panel-body">
+                  <div class="shared-odontogram">
+                    <strong id="sharedToothHeadline">Pieza 21</strong>
+                    <div class="mini-teeth" id="sharedTeethChips"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>Observaciones y adjuntos</h3>
+                </div>
+                <div class="panel-body">
+                  <div class="info" style="margin-bottom: 12px;"><span>Observaciones clinicas</span><strong id="sharedNotes">Paciente con alta exigencia estetica.</strong></div>
+                  <div class="attachments" id="sharedAttachments">
+                    <div class="file-card">
+                      <span class="file-icon">IMG</span>
+                      <strong>sonrisa-frontal.jpg</strong>
+                      <span class="muted">Fotografia clinica</span>
+                    </div>
+                    <div class="file-card">
+                      <span class="file-icon">3D</span>
+                      <strong>escaneo-superior.stl</strong>
+                      <span class="muted">Archivo 3D</span>
+                    </div>
+                    <div class="file-card">
+                      <span class="file-icon">PDF</span>
+                      <strong>indicaciones-color.pdf</strong>
+                      <span class="muted">Documento</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="panel">
+              <div class="panel-head">
+                <h3>Acciones del laboratorio</h3>
+              </div>
+              <div class="panel-body lab-actions">
+                <span class="badge amber">Estado: pendiente de confirmacion</span>
+                <button class="btn success" type="button" onclick="showToast('Recepcion confirmada por el laboratorio')">Confirmar recepcion</button>
+                <button class="btn warning" type="button" onclick="showToast('Propuesta de nueva fecha simulada')">Proponer otra fecha</button>
+                <button class="btn" type="button" onclick="showToast('Solicitud de informacion faltante simulada')">Solicitar informacion faltante</button>
+                <div class="simulated-link">https://labflow.app/orden/LF-2026-0182</div>
+              </div>
+            </aside>
           </div>
         </section>
 
@@ -2299,6 +2456,7 @@
         }
         renderOdontogram();
         syncToothFieldFromSelection();
+        updateSharedOrder();
       });
     }
 
@@ -2309,6 +2467,7 @@
         selectedTeeth.delete(button.dataset.removeTooth);
         renderOdontogram();
         syncToothFieldFromSelection();
+        updateSharedOrder();
       });
     }
 
@@ -2320,6 +2479,7 @@
           toothInput.value = '';
           toothInput.dispatchEvent(new Event('input', { bubbles: true }));
         }
+        updateSharedOrder();
         showToast('Seleccion de piezas limpiada');
       });
     }
@@ -2332,6 +2492,7 @@
           toothInput.value = button.dataset.zone;
           toothInput.dispatchEvent(new Event('input', { bubbles: true }));
         }
+        updateSharedOrder();
         showToast(`${button.dataset.zone} indicado en la solicitud`);
       });
     });
@@ -2358,28 +2519,55 @@
     }
 
     function buildWhatsAppMessage() {
-      const attachments = attachedFiles.length
-        ? `${attachedFiles.length} adjunto(s) cargado(s) en la orden`
-        : 'Adjuntos pendientes de cargar';
-
       return [
-        'Hola, envio solicitud de laboratorio desde LabFlow:',
+        'Hola, te envie una nueva orden de laboratorio por LabFlow.',
         '',
         `Paciente: ${fieldValue('patient') || 'Por completar'}`,
-        `Responsable: ${fieldValue('clinic') || 'Por completar'}`,
-        `Laboratorio: ${fieldValue('lab-dest') || 'Por completar'}`,
         `Trabajo: ${fieldValue('work-type') || 'Por completar'}`,
         `Pieza / zona: ${fieldValue('tooth') || 'Por completar'}`,
-        `Material: ${fieldValue('material') || 'Por completar'}`,
-        `Color: ${fieldValue('color') || 'Por completar'}`,
         `Entrega requerida: ${formattedDate(fieldValue('date'))}`,
         '',
-        `Observaciones: ${fieldValue('notes') || 'Sin observaciones adicionales.'}`,
+        'Puedes revisar la orden completa, adjuntos y observaciones aqui:',
+        'https://labflow.app/orden/LF-2026-0182',
         '',
-        `Adjuntos: ${attachments}`,
-        '',
-        'Quedo atento/a a confirmacion de recepcion y fecha estimada.'
+        'Quedo atento/a a confirmacion de recepcion.'
       ].join('\n');
+    }
+
+    function selectedTeethList() {
+      const teeth = Array.from(selectedTeeth).sort((a, b) => Number(a) - Number(b));
+      if (teeth.length) return teeth;
+      return fieldValue('tooth').match(/\d{2}/g) || [];
+    }
+
+    function setText(id, value) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value || 'Por completar';
+    }
+
+    function updateSharedOrder() {
+      setText('sharedPatient', fieldValue('patient'));
+      setText('sharedClinic', fieldValue('clinic'));
+      setText('sharedLab', fieldValue('lab-dest'));
+      setText('sharedWorkType', fieldValue('work-type'));
+      setText('sharedTooth', fieldValue('tooth'));
+      setText('sharedMaterial', fieldValue('material'));
+      setText('sharedColor', fieldValue('color'));
+      setText('sharedDate', formattedDate(fieldValue('date')));
+      setText('sharedNotes', fieldValue('notes') || 'Sin observaciones adicionales.');
+      setText('sharedToothHeadline', fieldValue('tooth') || 'Sin pieza especifica');
+
+      const teeth = selectedTeethList();
+      const chips = document.getElementById('sharedTeethChips');
+      const count = document.getElementById('sharedTeethCount');
+      if (chips) {
+        chips.innerHTML = teeth.length
+          ? teeth.map(tooth => `<span class="mini-tooth">${tooth}</span>`).join('')
+          : '<span class="muted">Zona indicada manualmente</span>';
+      }
+      if (count) {
+        count.textContent = teeth.length === 1 ? '1 pieza' : `${teeth.length} piezas`;
+      }
     }
 
     function updateWhatsAppPreview(force = false) {
@@ -2387,6 +2575,7 @@
       if (whatsappManuallyEdited && !force) return;
       whatsappMessage.value = buildWhatsAppMessage();
       whatsappManuallyEdited = false;
+      updateSharedOrder();
     }
 
     function whatsAppUrl(text) {
@@ -2396,8 +2585,14 @@
     }
 
     orderFields.forEach(field => {
-      field.addEventListener('input', updateWhatsAppPreview);
-      field.addEventListener('change', updateWhatsAppPreview);
+      field.addEventListener('input', () => {
+        updateWhatsAppPreview();
+        updateSharedOrder();
+      });
+      field.addEventListener('change', () => {
+        updateWhatsAppPreview();
+        updateSharedOrder();
+      });
     });
 
     if (whatsappMessage) {
@@ -2437,6 +2632,7 @@
     }
 
     updateWhatsAppPreview();
+    updateSharedOrder();
 
     const search = document.querySelector('#workSearch');
     const rows = document.querySelectorAll('#worksTable tr');
