@@ -917,6 +917,74 @@
       font-size: 13px;
     }
 
+    .whatsapp-visual {
+      border: 1px solid #dbe7df;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #f6fbf8 0%, #eef7f1 100%);
+      padding: 12px;
+      margin: 12px 0;
+    }
+
+    .wa-bubble {
+      max-width: 100%;
+      border: 1px solid #cfe7d7;
+      border-radius: 12px 12px 4px 12px;
+      background: #ffffff;
+      padding: 11px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .wa-kicker {
+      display: block;
+      color: #0f8f5f;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+    }
+
+    .wa-summary {
+      margin: 0 0 10px;
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .wa-link-card {
+      width: 100%;
+      text-align: left;
+      border: 1px solid #bfdbfe;
+      background: #f8fbff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      display: grid;
+      gap: 4px;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+
+    .wa-link-card:hover,
+    .wa-link-card:focus-visible {
+      border-color: var(--blue);
+      background: #eff6ff;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .wa-link-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #174ea6;
+    }
+
+    .wa-link-url {
+      color: var(--muted);
+      font-size: 12px;
+      word-break: break-all;
+    }
+
     .share-hint {
       margin: 10px 0 14px;
       color: var(--muted);
@@ -1814,6 +1882,16 @@
               </div>
               <p class="share-hint">WhatsApp solo avisa. La orden completa vive en LabFlow y se abre desde el link compartible.</p>
               <textarea id="whatsappMessage" class="share-preview" aria-label="Mensaje de solicitud para WhatsApp"></textarea>
+              <div class="whatsapp-visual" aria-label="Simulacion visual del aviso por WhatsApp">
+                <div class="wa-bubble">
+                  <span class="wa-kicker">Vista previa WhatsApp</span>
+                  <p class="wa-summary" id="waPreviewSummary">Nueva orden de laboratorio por LabFlow.</p>
+                  <button class="wa-link-card" type="button" id="openSharedOrderLink">
+                    <span class="wa-link-title">Abrir orden completa en LabFlow</span>
+                    <span class="wa-link-url">https://labflow.app/orden/LF-2026-0182</span>
+                  </button>
+                </div>
+              </div>
               <p class="share-hint">El mensaje incluye un resumen breve y un link simulado a la orden completa.</p>
               <div class="share-actions">
                 <button class="btn primary" type="button" id="shareWhatsApp">Compartir por WhatsApp</button>
@@ -2502,6 +2580,8 @@
     const copyWhatsApp = document.querySelector('#copyWhatsApp');
     const refreshWhatsApp = document.querySelector('#refreshWhatsApp');
     const labWhatsapp = document.querySelector('#labWhatsapp');
+    const waPreviewSummary = document.querySelector('#waPreviewSummary');
+    const openSharedOrderLink = document.querySelector('#openSharedOrderLink');
     let whatsappManuallyEdited = false;
     const orderFields = ['patient', 'clinic', 'lab-dest', 'work-type', 'tooth', 'material', 'color', 'date', 'notes']
       .map(id => document.getElementById(id))
@@ -2570,12 +2650,22 @@
       }
     }
 
+    function updateWhatsAppVisualPreview() {
+      if (!waPreviewSummary) return;
+      const patient = fieldValue('patient') || 'Paciente por completar';
+      const workType = fieldValue('work-type') || 'Trabajo por definir';
+      const tooth = fieldValue('tooth') || 'Pieza / zona por completar';
+      const date = formattedDate(fieldValue('date'));
+      waPreviewSummary.textContent = `${patient} - ${workType} - ${tooth}. Entrega: ${date}.`;
+    }
+
     function updateWhatsAppPreview(force = false) {
       if (!whatsappMessage) return;
       if (whatsappManuallyEdited && !force) return;
       whatsappMessage.value = buildWhatsAppMessage();
       whatsappManuallyEdited = false;
       updateSharedOrder();
+      updateWhatsAppVisualPreview();
     }
 
     function whatsAppUrl(text) {
@@ -2588,10 +2678,12 @@
       field.addEventListener('input', () => {
         updateWhatsAppPreview();
         updateSharedOrder();
+        updateWhatsAppVisualPreview();
       });
       field.addEventListener('change', () => {
         updateWhatsAppPreview();
         updateSharedOrder();
+        updateWhatsAppVisualPreview();
       });
     });
 
@@ -2605,6 +2697,14 @@
       refreshWhatsApp.addEventListener('click', () => {
         updateWhatsAppPreview(true);
         showToast('Texto regenerado desde la orden');
+      });
+    }
+
+    if (openSharedOrderLink) {
+      openSharedOrderLink.addEventListener('click', () => {
+        updateSharedOrder();
+        navigate('shared-order');
+        showToast('Link de WhatsApp abierto: orden completa en LabFlow');
       });
     }
 
@@ -2633,6 +2733,7 @@
 
     updateWhatsAppPreview();
     updateSharedOrder();
+    updateWhatsAppVisualPreview();
 
     const search = document.querySelector('#workSearch');
     const rows = document.querySelectorAll('#worksTable tr');
