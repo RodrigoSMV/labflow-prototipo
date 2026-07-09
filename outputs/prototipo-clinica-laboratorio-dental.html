@@ -507,6 +507,259 @@
       grid-column: 1 / -1;
     }
 
+    .muted {
+      color: var(--muted);
+    }
+
+    .odontogram-card {
+      grid-column: 1 / -1;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #fbfdfe, #f5f9fb);
+      padding: 16px;
+    }
+
+    .odontogram-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .odontogram-head h4 {
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .odontogram-head p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .odontogram-grid {
+      display: grid;
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .dental-arch {
+      position: relative;
+      min-height: 178px;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .dental-arch.upper {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dental-arch::before {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 58px;
+      height: 96px;
+      border: 1px dashed rgba(102,116,131,.18);
+      border-color: rgba(102,116,131,.22) transparent transparent transparent;
+      border-radius: 50% 50% 0 0;
+      pointer-events: none;
+    }
+
+    .dental-arch.lower::before {
+      top: auto;
+      bottom: 58px;
+      border-color: transparent transparent rgba(102,116,131,.22) transparent;
+      border-radius: 0 0 50% 50%;
+    }
+
+    .dental-arch::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 42px;
+      bottom: 22px;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, #d7e0e6, transparent);
+      pointer-events: none;
+    }
+
+    .dental-arch.upper::after {
+      content: "";
+    }
+
+    .dental-arch.lower::after {
+      content: "";
+    }
+
+    .arch-title {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      color: #1558b0;
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      z-index: 2;
+    }
+
+    .dental-arch.lower .arch-title {
+      top: 18px;
+      bottom: auto;
+    }
+
+    .tooth-button {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: clamp(30px, 4.1vw, 39px);
+      height: clamp(38px, 4.8vw, 48px);
+      border: 0;
+      background: transparent;
+      color: #314151;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      font-size: 11px;
+      font-weight: 850;
+      transform: translate(-50%, -50%);
+      transition: color .15s, scale .15s;
+      z-index: 1;
+    }
+
+    .tooth-button svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .tooth-shape {
+      fill: #ffffff;
+      stroke: #6f7b86;
+      stroke-width: 1.25;
+      transition: fill .15s, stroke .15s, stroke-width .15s;
+    }
+
+    .tooth-groove {
+      fill: none;
+      stroke: #a9b3bc;
+      stroke-width: .8;
+      stroke-linecap: round;
+      opacity: .75;
+      transition: stroke .15s, opacity .15s;
+    }
+
+    .tooth-number {
+      position: relative;
+      z-index: 2;
+      margin-top: 1px;
+      line-height: 1;
+    }
+
+    .tooth-button:hover {
+      scale: 1.04;
+    }
+
+    .tooth-button.selected {
+      color: #0b55d9;
+      scale: 1.02;
+      z-index: 3;
+    }
+
+    .tooth-button.selected .tooth-shape {
+      fill: #eaf4ff;
+      stroke: var(--blue);
+      stroke-width: 1.9;
+    }
+
+    .tooth-button.selected .tooth-groove {
+      stroke: var(--blue);
+      opacity: .7;
+    }
+
+    .selected-teeth-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .quick-options {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .quick-options strong {
+      display: inline-block;
+      color: var(--muted);
+      margin: 0 10px 8px 0;
+      font-size: 13px;
+    }
+
+    .quick-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-pick {
+      min-height: 34px;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: #314151;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 750;
+      justify-content: center;
+      white-space: normal;
+      font-size: 12px;
+    }
+
+    .selected-teeth-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 30px;
+    }
+
+    .tooth-chip {
+      border: 1px solid #b9e5df;
+      background: #ecfdf5;
+      color: #0f5f56;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tooth-chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-weight: 900;
+      line-height: 1;
+    }
+
     label {
       color: #314151;
       font-size: 13px;
@@ -664,6 +917,74 @@
       font-size: 13px;
     }
 
+    .whatsapp-visual {
+      border: 1px solid #dbe7df;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #f6fbf8 0%, #eef7f1 100%);
+      padding: 12px;
+      margin: 12px 0;
+    }
+
+    .wa-bubble {
+      max-width: 100%;
+      border: 1px solid #cfe7d7;
+      border-radius: 12px 12px 4px 12px;
+      background: #ffffff;
+      padding: 11px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .wa-kicker {
+      display: block;
+      color: #0f8f5f;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+    }
+
+    .wa-summary {
+      margin: 0 0 10px;
+      color: #334155;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .wa-link-card {
+      width: 100%;
+      text-align: left;
+      border: 1px solid #bfdbfe;
+      background: #f8fbff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      display: grid;
+      gap: 4px;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+
+    .wa-link-card:hover,
+    .wa-link-card:focus-visible {
+      border-color: var(--blue);
+      background: #eff6ff;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .wa-link-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #174ea6;
+    }
+
+    .wa-link-url {
+      color: var(--muted);
+      font-size: 12px;
+      word-break: break-all;
+    }
+
     .share-hint {
       margin: 10px 0 14px;
       color: var(--muted);
@@ -674,6 +995,148 @@
     .share-actions {
       display: grid;
       gap: 10px;
+    }
+
+    .shared-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .shared-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .shared-note {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-radius: var(--radius);
+      padding: 13px;
+      line-height: 1.4;
+      font-size: 13px;
+    }
+
+    .shared-odontogram {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfdfe;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .shared-dental-map {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      display: grid;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .shared-dental-arch {
+      position: relative;
+      min-height: 128px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .shared-dental-arch:last-child {
+      border-bottom: 0;
+    }
+
+    .shared-dental-arch .arch-title {
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      z-index: 2;
+    }
+
+    .shared-tooth {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 30px;
+      height: 38px;
+      transform: translateX(-50%);
+      display: grid;
+      place-items: center;
+      color: #8a98a6;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .shared-tooth svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .shared-tooth.selected {
+      color: #0b55d9;
+      z-index: 3;
+    }
+
+    .shared-tooth.selected .tooth-shape {
+      fill: #eaf4ff;
+      stroke: var(--blue);
+      stroke-width: 2;
+    }
+
+    .shared-tooth.selected .tooth-groove {
+      stroke: var(--blue);
+      opacity: .75;
+    }
+
+    .mini-teeth {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-tooth {
+      min-width: 42px;
+      border: 1px solid #b9e5df;
+      background: #ecfdf5;
+      color: #0f5f56;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .lab-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .simulated-link {
+      border: 1px solid var(--line);
+      background: #f8fbfc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #385064;
+      font-size: 12px;
+      word-break: break-all;
+    }
+
+    .order-backup-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .print-helper {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+      margin: 0;
     }
 
     .chips {
@@ -1007,6 +1470,7 @@
 
       .two-col,
       .detail-layout,
+      .shared-layout,
       .order-compose {
         grid-template-columns: 1fr;
       }
@@ -1064,8 +1528,58 @@
       .metrics,
       .form-grid,
       .info-grid,
-      .attachments {
+      .attachments,
+      .shared-summary {
         grid-template-columns: 1fr;
+      }
+
+      .odontogram-card {
+        padding: 13px;
+      }
+
+      .odontogram-head {
+        display: grid;
+      }
+
+      .odontogram-head .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .odontogram-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dental-arch {
+        min-height: 168px;
+      }
+
+      .tooth-button {
+        width: 29px;
+        height: 37px;
+        font-size: 11px;
+      }
+
+      .shared-dental-arch {
+        min-height: 112px;
+      }
+
+      .shared-tooth {
+        width: 25px;
+        height: 32px;
+        font-size: 9px;
+      }
+
+      .arch-title {
+        font-size: 11px;
+      }
+
+      .selected-teeth-bar {
+        display: grid;
+      }
+
+      .quick-grid {
+        gap: 7px;
       }
 
       .section-head {
@@ -1153,6 +1667,44 @@
         max-width: none;
       }
     }
+
+    @media print {
+      body.printing-order {
+        background: #ffffff;
+      }
+
+      body.printing-order .mobile-tabs,
+      body.printing-order .sidebar,
+      body.printing-order .topbar,
+      body.printing-order #toast,
+      body.printing-order .view:not(#shared-order),
+      body.printing-order #shared-order .section-head button,
+      body.printing-order #shared-order aside {
+        display: none !important;
+      }
+
+      body.printing-order .app {
+        display: block;
+      }
+
+      body.printing-order .content {
+        padding: 0;
+      }
+
+      body.printing-order #shared-order {
+        display: block !important;
+      }
+
+      body.printing-order .shared-layout {
+        display: block;
+      }
+
+      body.printing-order .panel {
+        box-shadow: none;
+        break-inside: avoid;
+        margin-bottom: 12px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1160,8 +1712,8 @@
     <button class="active" data-target="dashboard">Dashboard</button>
     <button data-target="new-order">Nueva orden</button>
     <button data-target="works">Trabajos</button>
-    <button data-target="detail">Detalle</button>
-    <button data-target="lab">Laboratorio</button>
+    <button data-target="shared-order">Orden</button>
+    <button data-target="lab">Lab</button>
   </div>
 
   <div class="app">
@@ -1185,6 +1737,7 @@
         <button class="active" data-target="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
         <button data-target="new-order"><span class="nav-icon">＋</span>Nueva orden</button>
         <button data-target="works"><span class="nav-icon">▦</span>Trabajos</button>
+        <button data-target="shared-order"><span class="nav-icon">□</span>Orden compartible</button>
         <button data-target="detail"><span class="nav-icon">◉</span>Detalle de trabajo</button>
         <button data-target="lab"><span class="nav-icon">▣</span>Vista laboratorio</button>
       </nav>
@@ -1370,6 +1923,29 @@
                   <label for="tooth">Pieza dental o zona</label>
                   <input id="tooth" value="Pieza 21">
                 </div>
+                <div class="odontogram-card">
+                  <div class="odontogram-head">
+                    <div>
+                      <h4>Odontograma</h4>
+                      <p>Selecciona una o varias piezas. Tambien puedes escribir manualmente si corresponde a una zona o arcada completa.</p>
+                    </div>
+                    <button class="btn" type="button" id="clearTeeth">Limpiar</button>
+                  </div>
+                  <div class="odontogram-grid" id="odontogram" aria-label="Odontograma seleccionable"></div>
+                  <div class="selected-teeth-bar">
+                    <div class="selected-teeth-chips" id="selectedTeethChips" aria-live="polite"></div>
+                    <span class="badge gray" id="selectedTeethCount">0 piezas</span>
+                  </div>
+                  <div class="quick-options">
+                    <strong>Opciones rapidas</strong>
+                    <div class="quick-grid">
+                      <button class="quick-pick" type="button" data-zone="Arcada superior">Arcada superior</button>
+                      <button class="quick-pick" type="button" data-zone="Arcada inferior">Arcada inferior</button>
+                      <button class="quick-pick" type="button" data-zone="Sector anterior">Sector anterior</button>
+                      <button class="quick-pick" type="button" data-zone="Sector posterior">Sector posterior</button>
+                    </div>
+                  </div>
+                </div>
                 <div class="field">
                   <label for="material">Material</label>
                   <select id="material">
@@ -1421,20 +1997,32 @@
           </div>
           <aside class="panel share-card">
             <div class="panel-head">
-              <h3>Solicitud para WhatsApp</h3>
-              <span class="badge green">Lista para compartir</span>
+              <h3>Aviso por WhatsApp</h3>
+              <span class="badge blue">Canal de aviso</span>
             </div>
             <div class="panel-body">
               <div class="field">
                 <label for="labWhatsapp">WhatsApp del laboratorio</label>
                 <input id="labWhatsapp" inputmode="tel" placeholder="Ej: +56 9 1234 5678">
               </div>
-              <p class="share-hint">Si dejas el numero vacio, se abrira WhatsApp para elegir contacto.</p>
+              <p class="share-hint">WhatsApp solo avisa. La orden completa vive en LabFlow y se abre desde el link compartible.</p>
               <textarea id="whatsappMessage" class="share-preview" aria-label="Mensaje de solicitud para WhatsApp"></textarea>
-              <p class="share-hint">Este texto se genera con los datos del formulario. Puedes editarlo antes de copiarlo o abrir WhatsApp.</p>
+              <div class="whatsapp-visual" aria-label="Simulacion visual del aviso por WhatsApp">
+                <div class="wa-bubble">
+                  <span class="wa-kicker">Vista previa WhatsApp</span>
+                  <p class="wa-summary" id="waPreviewSummary">Nueva orden de laboratorio por LabFlow.</p>
+                  <button class="wa-link-card" type="button" id="openSharedOrderLink">
+                    <span class="wa-link-title">Abrir orden completa en LabFlow</span>
+                    <span class="wa-link-url" id="waOrderLink">Link local de la orden</span>
+                  </button>
+                </div>
+              </div>
+              <p class="share-hint">El mensaje incluye un resumen breve y un link simulado a la orden completa.</p>
               <div class="share-actions">
                 <button class="btn primary" type="button" id="shareWhatsApp">Compartir por WhatsApp</button>
+                <button class="btn" type="button" data-target="shared-order">Ver orden compartible</button>
                 <button class="btn" type="button" id="copyWhatsApp">Copiar solicitud</button>
+                <button class="btn" type="button" id="copyOrderLink">Copiar link de orden</button>
                 <button class="btn" type="button" id="refreshWhatsApp">Regenerar texto</button>
               </div>
             </div>
@@ -1527,6 +2115,100 @@
                 </tbody>
               </table>
             </div>
+          </div>
+        </section>
+
+        <section id="shared-order" class="view" data-title="Orden compartible" data-subtitle="Vista simulada que recibe el laboratorio desde el link enviado por WhatsApp.">
+          <div class="section-head">
+            <div>
+              <h2>Orden compartible para laboratorio</h2>
+              <p>WhatsApp solo avisa. La informacion completa queda registrada y visible en LabFlow para revisar, confirmar o pedir aclaraciones.</p>
+            </div>
+            <button class="btn" data-target="new-order">Editar solicitud</button>
+          </div>
+
+          <div class="shared-layout">
+            <div class="grid">
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>Orden LF-2026-0182</h3>
+                  <span class="badge amber">Pendiente de confirmacion</span>
+                </div>
+                <div class="panel-body">
+                  <div class="shared-note">
+                    Esta es una vista simulada del link que recibiria el laboratorio. No requiere login real en esta etapa.
+                  </div>
+                  <div class="shared-summary" style="margin-top: 14px;">
+                    <div class="info"><span>Paciente</span><strong id="sharedPatient">Sofia Morales</strong></div>
+                    <div class="info"><span>Responsable</span><strong id="sharedClinic">Dra. Valentina Perez - Clinica Providencia</strong></div>
+                    <div class="info"><span>Laboratorio destinatario</span><strong id="sharedLab">Laboratorio Andes Dental</strong></div>
+                    <div class="info"><span>Tipo de trabajo</span><strong id="sharedWorkType">Corona</strong></div>
+                    <div class="info"><span>Pieza / zona</span><strong id="sharedTooth">Pieza 21</strong></div>
+                    <div class="info"><span>Material</span><strong id="sharedMaterial">Zirconio monolitico</strong></div>
+                    <div class="info"><span>Color</span><strong id="sharedColor">A2 con caracterizacion cervical</strong></div>
+                    <div class="info"><span>Fecha requerida</span><strong id="sharedDate">30/06/2026</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>Pieza / zona y odontograma</h3>
+                  <span class="badge blue" id="sharedTeethCount">1 pieza</span>
+                </div>
+                <div class="panel-body">
+                  <div class="shared-odontogram">
+                    <strong id="sharedToothHeadline">Pieza 21</strong>
+                    <div class="shared-dental-map" id="sharedDentalMap" aria-label="Odontograma reflejado en la orden"></div>
+                    <div class="mini-teeth" id="sharedTeethChips"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>Observaciones y adjuntos</h3>
+                </div>
+                <div class="panel-body">
+                  <div class="info" style="margin-bottom: 12px;"><span>Observaciones clinicas</span><strong id="sharedNotes">Paciente con alta exigencia estetica.</strong></div>
+                  <div class="attachments" id="sharedAttachments">
+                    <div class="file-card">
+                      <span class="file-icon">IMG</span>
+                      <strong>sonrisa-frontal.jpg</strong>
+                      <span class="muted">Fotografia clinica</span>
+                    </div>
+                    <div class="file-card">
+                      <span class="file-icon">3D</span>
+                      <strong>escaneo-superior.stl</strong>
+                      <span class="muted">Archivo 3D</span>
+                    </div>
+                    <div class="file-card">
+                      <span class="file-icon">PDF</span>
+                      <strong>indicaciones-color.pdf</strong>
+                      <span class="muted">Documento</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="panel">
+              <div class="panel-head">
+                <h3>Acciones del laboratorio</h3>
+              </div>
+              <div class="panel-body lab-actions">
+                <span class="badge amber">Estado: pendiente de confirmacion</span>
+                <button class="btn success" type="button" onclick="showToast('Recepcion confirmada por el laboratorio')">Confirmar recepcion</button>
+                <button class="btn warning" type="button" onclick="showToast('Propuesta de nueva fecha simulada')">Proponer otra fecha</button>
+                <button class="btn" type="button" onclick="showToast('Solicitud de informacion faltante simulada')">Solicitar informacion faltante</button>
+                <div class="simulated-link" id="sharedOrderUrl">Link local de la orden</div>
+                <div class="order-backup-actions">
+                  <button class="btn primary" type="button" id="printOrder">Descargar / imprimir PDF</button>
+                  <button class="btn" type="button" id="copySharedOrderLink">Copiar link compartible</button>
+                  <p class="print-helper">El respaldo usa la funcion de impresion del navegador. Para PDF, elegir "Guardar como PDF" en el dialogo de impresion.</p>
+                </div>
+              </div>
+            </aside>
           </div>
         </section>
 
@@ -1733,7 +2415,7 @@
     const views = document.querySelectorAll('.view');
     const toast = document.querySelector('#toast');
 
-    function navigate(target) {
+    function navigate(target, options = {}) {
       views.forEach(view => view.classList.toggle('active', view.id === target));
       document.querySelectorAll('.nav button, .mobile-tabs button').forEach(button => {
         button.classList.toggle('active', button.dataset.target === target);
@@ -1745,12 +2427,16 @@
         subtitles.textContent = active.dataset.subtitle;
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+
+      if (options.syncHash) {
+        history.replaceState(null, '', `#${target}`);
+      }
     }
 
     navButtons.forEach(button => {
       button.addEventListener('click', () => {
         const target = button.dataset.target;
-        if (target) navigate(target);
+        if (target) navigate(target, { syncHash: target === 'shared-order' });
       });
     });
 
@@ -1871,11 +2557,173 @@
       });
     }
 
+    const odontogram = document.querySelector('#odontogram');
+    const selectedTeethChips = document.querySelector('#selectedTeethChips');
+    const selectedTeethCount = document.querySelector('#selectedTeethCount');
+    const clearTeeth = document.querySelector('#clearTeeth');
+    const toothInput = document.querySelector('#tooth');
+    const quickPicks = document.querySelectorAll('[data-zone]');
+    const selectedTeeth = new Set(['21']);
+    const dentalArches = [
+      {
+        title: 'Arcada superior',
+        className: 'upper',
+        teeth: ['18', '17', '16', '15', '14', '13', '12', '11', '21', '22', '23', '24', '25', '26', '27', '28']
+      },
+      {
+        title: 'Arcada inferior',
+        className: 'lower',
+        teeth: ['48', '47', '46', '45', '44', '43', '42', '41', '31', '32', '33', '34', '35', '36', '37', '38']
+      }
+    ];
+
+    function selectedTeethText() {
+      const teeth = Array.from(selectedTeeth).sort((a, b) => Number(a) - Number(b));
+      if (!teeth.length) return '';
+      if (teeth.length === 1) return `Pieza ${teeth[0]}`;
+      return `Piezas ${teeth.join(', ')}`;
+    }
+
+    function syncToothFieldFromSelection() {
+      if (!toothInput) return;
+      toothInput.value = selectedTeethText();
+      toothInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    function renderSelectedTeeth() {
+      if (!selectedTeethChips || !selectedTeethCount) return;
+      const teeth = Array.from(selectedTeeth).sort((a, b) => Number(a) - Number(b));
+      selectedTeethChips.innerHTML = teeth.length
+        ? teeth.map(tooth => `<span class="tooth-chip">Pieza ${tooth}<button type="button" data-remove-tooth="${tooth}" aria-label="Quitar pieza ${tooth}">x</button></span>`).join('')
+        : '<span class="muted">Sin piezas seleccionadas</span>';
+      selectedTeethCount.textContent = teeth.length === 1 ? '1 pieza' : `${teeth.length} piezas`;
+    }
+
+    function toothPosition(index, total, archClass) {
+      const progress = index / (total - 1);
+      const x = 7.5 + (progress * 85);
+      const curve = Math.sin(progress * Math.PI);
+      const y = archClass === 'upper'
+        ? 128 - (curve * 62)
+        : 50 + (curve * 62);
+      const rot = 0;
+      return { x: `${x}%`, y: `${y}px`, rot: `${rot}deg` };
+    }
+
+    function toothSvg(tooth) {
+      const number = Number(tooth.slice(1));
+      const isMolar = number >= 6;
+      const isPremolar = number >= 4 && number <= 5;
+      if (isMolar) {
+        return `
+          <svg viewBox="0 0 44 56" aria-hidden="true">
+            <path class="tooth-shape" d="M9 9c4-4 9-3 13 0 4-3 9-4 13 0 4 5 3 26-1 36-3 7-8 5-12 0-4 5-9 7-12 0C6 35 5 14 9 9Z"/>
+            <path class="tooth-groove" d="M14 29c4 3 12 3 16 0M22 18v25M15 22l14 14M29 22L15 36"/>
+          </svg>
+        `;
+      }
+      if (isPremolar) {
+        return `
+          <svg viewBox="0 0 44 56" aria-hidden="true">
+            <path class="tooth-shape" d="M11 8c4-4 8-2 11 1 3-3 7-5 11-1 5 5 3 27-1 38-3 6-7 4-10-1-3 5-7 7-10 1C8 35 6 13 11 8Z"/>
+            <path class="tooth-groove" d="M16 28c4 3 8 3 12 0M22 18v25"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 44 56" aria-hidden="true">
+          <path class="tooth-shape" d="M14 7c3-3 6-2 8 1 2-3 5-4 8-1 5 5 3 29-1 40-2 6-5 5-7-1-2 6-5 7-7 1-4-11-6-35-1-40Z"/>
+          <path class="tooth-groove" d="M18 28c3 2 5 2 8 0M22 18v25"/>
+        </svg>
+      `;
+    }
+
+    function renderOdontogram() {
+      if (!odontogram) return;
+      odontogram.innerHTML = dentalArches.map(arch => `
+        <section class="dental-arch ${arch.className}">
+          <div class="arch-title">${arch.title}</div>
+          ${arch.teeth.map((tooth, index) => {
+            const position = toothPosition(index, arch.teeth.length, arch.className);
+            return `
+              <button class="tooth-button ${selectedTeeth.has(tooth) ? 'selected' : ''}" type="button" data-tooth="${tooth}" aria-pressed="${selectedTeeth.has(tooth)}" style="--x: ${position.x}; --y: ${position.y}; --rot: ${position.rot};">
+                ${toothSvg(tooth)}
+                <span class="tooth-number">${tooth}</span>
+              </button>
+            `;
+          }).join('')}
+        </section>
+      `).join('');
+      renderSelectedTeeth();
+    }
+
+    if (odontogram) {
+      renderOdontogram();
+      odontogram.addEventListener('click', event => {
+        const button = event.target.closest('[data-tooth]');
+        if (!button) return;
+        const tooth = button.dataset.tooth;
+        if (selectedTeeth.has(tooth)) {
+          selectedTeeth.delete(tooth);
+        } else {
+          selectedTeeth.add(tooth);
+        }
+        renderOdontogram();
+        syncToothFieldFromSelection();
+        updateSharedOrder();
+      });
+    }
+
+    if (selectedTeethChips) {
+      selectedTeethChips.addEventListener('click', event => {
+        const button = event.target.closest('[data-remove-tooth]');
+        if (!button) return;
+        selectedTeeth.delete(button.dataset.removeTooth);
+        renderOdontogram();
+        syncToothFieldFromSelection();
+        updateSharedOrder();
+      });
+    }
+
+    if (clearTeeth) {
+      clearTeeth.addEventListener('click', () => {
+        selectedTeeth.clear();
+        renderOdontogram();
+        if (toothInput) {
+          toothInput.value = '';
+          toothInput.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        updateSharedOrder();
+        showToast('Seleccion de piezas limpiada');
+      });
+    }
+
+    quickPicks.forEach(button => {
+      button.addEventListener('click', () => {
+        selectedTeeth.clear();
+        renderOdontogram();
+        if (toothInput) {
+          toothInput.value = button.dataset.zone;
+          toothInput.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        updateSharedOrder();
+        showToast(`${button.dataset.zone} indicado en la solicitud`);
+      });
+    });
+
     const whatsappMessage = document.querySelector('#whatsappMessage');
     const shareWhatsApp = document.querySelector('#shareWhatsApp');
     const copyWhatsApp = document.querySelector('#copyWhatsApp');
+    const copyOrderLink = document.querySelector('#copyOrderLink');
+    const copySharedOrderLink = document.querySelector('#copySharedOrderLink');
     const refreshWhatsApp = document.querySelector('#refreshWhatsApp');
     const labWhatsapp = document.querySelector('#labWhatsapp');
+    const waPreviewSummary = document.querySelector('#waPreviewSummary');
+    const waOrderLink = document.querySelector('#waOrderLink');
+    const openSharedOrderLink = document.querySelector('#openSharedOrderLink');
+    const sharedOrderUrl = document.querySelector('#sharedOrderUrl');
+    const sharedDentalMap = document.querySelector('#sharedDentalMap');
+    const printOrder = document.querySelector('#printOrder');
     let whatsappManuallyEdited = false;
     const orderFields = ['patient', 'clinic', 'lab-dest', 'work-type', 'tooth', 'material', 'color', 'date', 'notes']
       .map(id => document.getElementById(id))
@@ -1892,29 +2740,97 @@
       return `${day}/${month}/${year}`;
     }
 
-    function buildWhatsAppMessage() {
-      const attachments = attachedFiles.length
-        ? `${attachedFiles.length} adjunto(s) cargado(s) en la orden`
-        : 'Adjuntos pendientes de cargar';
+    function orderLink() {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}#shared-order`;
+    }
 
+    function buildWhatsAppMessage() {
       return [
-        'Hola, envio solicitud de laboratorio desde LabFlow:',
+        'Hola, te envie una nueva orden de laboratorio por LabFlow.',
         '',
         `Paciente: ${fieldValue('patient') || 'Por completar'}`,
-        `Responsable: ${fieldValue('clinic') || 'Por completar'}`,
-        `Laboratorio: ${fieldValue('lab-dest') || 'Por completar'}`,
         `Trabajo: ${fieldValue('work-type') || 'Por completar'}`,
         `Pieza / zona: ${fieldValue('tooth') || 'Por completar'}`,
-        `Material: ${fieldValue('material') || 'Por completar'}`,
-        `Color: ${fieldValue('color') || 'Por completar'}`,
         `Entrega requerida: ${formattedDate(fieldValue('date'))}`,
         '',
-        `Observaciones: ${fieldValue('notes') || 'Sin observaciones adicionales.'}`,
+        'Puedes revisar la orden completa, adjuntos y observaciones aqui:',
+        orderLink(),
         '',
-        `Adjuntos: ${attachments}`,
-        '',
-        'Quedo atento/a a confirmacion de recepcion y fecha estimada.'
+        'Quedo atento/a a confirmacion de recepcion.'
       ].join('\n');
+    }
+
+    function selectedTeethList() {
+      const teeth = Array.from(selectedTeeth).sort((a, b) => Number(a) - Number(b));
+      if (teeth.length) return teeth;
+      return fieldValue('tooth').match(/\d{2}/g) || [];
+    }
+
+    function setText(id, value) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value || 'Por completar';
+    }
+
+    function renderSharedDentalMap(teeth) {
+      if (!sharedDentalMap) return;
+      const selected = new Set(teeth);
+      sharedDentalMap.innerHTML = dentalArches.map(arch => `
+        <section class="shared-dental-arch ${arch.className}">
+          <div class="arch-title">${arch.title}</div>
+          ${arch.teeth.map((tooth, index) => {
+            const position = toothPosition(index, arch.teeth.length, arch.className);
+            return `
+              <span class="shared-tooth ${selected.has(tooth) ? 'selected' : ''}" style="--x: ${position.x}; --y: ${position.y};">
+                ${toothSvg(tooth)}
+                <span class="tooth-number">${tooth}</span>
+              </span>
+            `;
+          }).join('')}
+        </section>
+      `).join('');
+    }
+
+    function updateOrderLinks() {
+      const link = orderLink();
+      if (waOrderLink) waOrderLink.textContent = link;
+      if (sharedOrderUrl) sharedOrderUrl.textContent = link;
+    }
+
+    function updateSharedOrder() {
+      setText('sharedPatient', fieldValue('patient'));
+      setText('sharedClinic', fieldValue('clinic'));
+      setText('sharedLab', fieldValue('lab-dest'));
+      setText('sharedWorkType', fieldValue('work-type'));
+      setText('sharedTooth', fieldValue('tooth'));
+      setText('sharedMaterial', fieldValue('material'));
+      setText('sharedColor', fieldValue('color'));
+      setText('sharedDate', formattedDate(fieldValue('date')));
+      setText('sharedNotes', fieldValue('notes') || 'Sin observaciones adicionales.');
+      setText('sharedToothHeadline', fieldValue('tooth') || 'Sin pieza especifica');
+
+      const teeth = selectedTeethList();
+      renderSharedDentalMap(teeth);
+      const chips = document.getElementById('sharedTeethChips');
+      const count = document.getElementById('sharedTeethCount');
+      if (chips) {
+        chips.innerHTML = teeth.length
+          ? teeth.map(tooth => `<span class="mini-tooth">${tooth}</span>`).join('')
+          : '<span class="muted">Zona indicada manualmente</span>';
+      }
+      if (count) {
+        count.textContent = teeth.length === 1 ? '1 pieza' : `${teeth.length} piezas`;
+      }
+      updateOrderLinks();
+    }
+
+    function updateWhatsAppVisualPreview() {
+      if (!waPreviewSummary) return;
+      const patient = fieldValue('patient') || 'Paciente por completar';
+      const workType = fieldValue('work-type') || 'Trabajo por definir';
+      const tooth = fieldValue('tooth') || 'Pieza / zona por completar';
+      const date = formattedDate(fieldValue('date'));
+      waPreviewSummary.textContent = `${patient} - ${workType} - ${tooth}. Entrega: ${date}.`;
     }
 
     function updateWhatsAppPreview(force = false) {
@@ -1922,6 +2838,8 @@
       if (whatsappManuallyEdited && !force) return;
       whatsappMessage.value = buildWhatsAppMessage();
       whatsappManuallyEdited = false;
+      updateSharedOrder();
+      updateWhatsAppVisualPreview();
     }
 
     function whatsAppUrl(text) {
@@ -1931,8 +2849,16 @@
     }
 
     orderFields.forEach(field => {
-      field.addEventListener('input', updateWhatsAppPreview);
-      field.addEventListener('change', updateWhatsAppPreview);
+      field.addEventListener('input', () => {
+        updateWhatsAppPreview();
+        updateSharedOrder();
+        updateWhatsAppVisualPreview();
+      });
+      field.addEventListener('change', () => {
+        updateWhatsAppPreview();
+        updateSharedOrder();
+        updateWhatsAppVisualPreview();
+      });
     });
 
     if (whatsappMessage) {
@@ -1945,6 +2871,14 @@
       refreshWhatsApp.addEventListener('click', () => {
         updateWhatsAppPreview(true);
         showToast('Texto regenerado desde la orden');
+      });
+    }
+
+    if (openSharedOrderLink) {
+      openSharedOrderLink.addEventListener('click', () => {
+        updateSharedOrder();
+        navigate('shared-order', { syncHash: true });
+        showToast('Link de WhatsApp abierto: orden completa en LabFlow');
       });
     }
 
@@ -1971,7 +2905,53 @@
       });
     }
 
+    async function copyText(text, successMessage) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMessage);
+      } catch {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand('copy');
+        helper.remove();
+        showToast(successMessage);
+      }
+    }
+
+    [copyOrderLink, copySharedOrderLink].forEach(button => {
+      if (!button) return;
+      button.addEventListener('click', () => {
+        updateSharedOrder();
+        copyText(orderLink(), 'Link de orden copiado');
+      });
+    });
+
+    if (printOrder) {
+      printOrder.addEventListener('click', () => {
+        updateSharedOrder();
+        navigate('shared-order', { syncHash: true });
+        document.body.classList.add('printing-order');
+        window.print();
+      });
+    }
+
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('printing-order');
+    });
+
     updateWhatsAppPreview();
+    updateSharedOrder();
+    updateWhatsAppVisualPreview();
+
+    if (window.location.hash === '#shared-order') {
+      updateSharedOrder();
+      navigate('shared-order');
+    }
 
     const search = document.querySelector('#workSearch');
     const rows = document.querySelectorAll('#worksTable tr');

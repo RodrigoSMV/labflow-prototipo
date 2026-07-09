@@ -15,8 +15,10 @@ Incluye:
 - Odontograma interactivo.
 - Adjuntos simulados.
 - Aviso por WhatsApp.
-- Link simulado a orden compartible.
+- Link navegable a orden compartible dentro del prototipo.
 - Vista laboratorio.
+- Odontograma reflejado visualmente en la orden compartible.
+- Respaldo imprimible / guardable como PDF desde la orden.
 - Optimizar experiencia mobile.
 
 No incluye:
@@ -31,6 +33,8 @@ No incluye:
 ## Etapa 2 - Validacion con usuarios
 
 Objetivo: probar si el flujo se entiende y si resuelve un dolor real.
+
+Documento operativo: `docs/validacion-usuarios.md`.
 
 Preguntas a validar:
 
@@ -95,4 +99,3 @@ Funciones candidatas:
 - Solicitud de informacion faltante.
 - Propuesta de nueva fecha.
 - Historial basico de cambios.
-

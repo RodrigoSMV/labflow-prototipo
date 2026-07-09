@@ -15,6 +15,7 @@ WhatsApp avisa. LabFlow coordina, registra y confirma.
 7. El laboratorio abre el link simulado.
 8. El laboratorio revisa la orden completa en LabFlow.
 9. El laboratorio confirma recepcion, propone otra fecha o solicita informacion faltante.
+10. Si necesita respaldo, puede imprimir la orden o guardarla como PDF desde el navegador.
 
 ## Que debe entender el usuario
 
@@ -22,6 +23,7 @@ WhatsApp avisa. LabFlow coordina, registra y confirma.
 - WhatsApp solo contiene un resumen y un link.
 - El link lleva a la orden completa.
 - LabFlow es el lugar donde queda centralizada la informacion.
+- La orden puede imprimirse o guardarse como PDF para usuarios que aun dependen de respaldo fisico o archivo local.
 
 ## Vista clinica
 
@@ -32,6 +34,7 @@ La clinica necesita:
 - Seleccionar piezas.
 - Ver trabajos en curso.
 - Compartir aviso al laboratorio.
+- Copiar el link de la orden y generar respaldo imprimible/PDF cuando sea necesario.
 
 ## Vista laboratorio
 
@@ -42,4 +45,4 @@ El laboratorio necesita:
 - Confirmar recepcion.
 - Pedir informacion faltante.
 - Proponer otra fecha si no puede cumplir.
-
+- Descargar o imprimir la orden como respaldo operativo.

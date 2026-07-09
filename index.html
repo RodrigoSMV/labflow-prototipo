@@ -1029,6 +1029,70 @@
       gap: 10px;
     }
 
+    .shared-dental-map {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      display: grid;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .shared-dental-arch {
+      position: relative;
+      min-height: 128px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .shared-dental-arch:last-child {
+      border-bottom: 0;
+    }
+
+    .shared-dental-arch .arch-title {
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      z-index: 2;
+    }
+
+    .shared-tooth {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 30px;
+      height: 38px;
+      transform: translateX(-50%);
+      display: grid;
+      place-items: center;
+      color: #8a98a6;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .shared-tooth svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .shared-tooth.selected {
+      color: #0b55d9;
+      z-index: 3;
+    }
+
+    .shared-tooth.selected .tooth-shape {
+      fill: #eaf4ff;
+      stroke: var(--blue);
+      stroke-width: 2;
+    }
+
+    .shared-tooth.selected .tooth-groove {
+      stroke: var(--blue);
+      opacity: .75;
+    }
+
     .mini-teeth {
       display: flex;
       flex-wrap: wrap;
@@ -1060,6 +1124,19 @@
       color: #385064;
       font-size: 12px;
       word-break: break-all;
+    }
+
+    .order-backup-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .print-helper {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+      margin: 0;
     }
 
     .chips {
@@ -1483,6 +1560,16 @@
         font-size: 11px;
       }
 
+      .shared-dental-arch {
+        min-height: 112px;
+      }
+
+      .shared-tooth {
+        width: 25px;
+        height: 32px;
+        font-size: 9px;
+      }
+
       .arch-title {
         font-size: 11px;
       }
@@ -1578,6 +1665,44 @@
 
       .search {
         max-width: none;
+      }
+    }
+
+    @media print {
+      body.printing-order {
+        background: #ffffff;
+      }
+
+      body.printing-order .mobile-tabs,
+      body.printing-order .sidebar,
+      body.printing-order .topbar,
+      body.printing-order #toast,
+      body.printing-order .view:not(#shared-order),
+      body.printing-order #shared-order .section-head button,
+      body.printing-order #shared-order aside {
+        display: none !important;
+      }
+
+      body.printing-order .app {
+        display: block;
+      }
+
+      body.printing-order .content {
+        padding: 0;
+      }
+
+      body.printing-order #shared-order {
+        display: block !important;
+      }
+
+      body.printing-order .shared-layout {
+        display: block;
+      }
+
+      body.printing-order .panel {
+        box-shadow: none;
+        break-inside: avoid;
+        margin-bottom: 12px;
       }
     }
   </style>
@@ -1888,7 +2013,7 @@
                   <p class="wa-summary" id="waPreviewSummary">Nueva orden de laboratorio por LabFlow.</p>
                   <button class="wa-link-card" type="button" id="openSharedOrderLink">
                     <span class="wa-link-title">Abrir orden completa en LabFlow</span>
-                    <span class="wa-link-url">https://labflow.app/orden/LF-2026-0182</span>
+                    <span class="wa-link-url" id="waOrderLink">Link local de la orden</span>
                   </button>
                 </div>
               </div>
@@ -1897,6 +2022,7 @@
                 <button class="btn primary" type="button" id="shareWhatsApp">Compartir por WhatsApp</button>
                 <button class="btn" type="button" data-target="shared-order">Ver orden compartible</button>
                 <button class="btn" type="button" id="copyWhatsApp">Copiar solicitud</button>
+                <button class="btn" type="button" id="copyOrderLink">Copiar link de orden</button>
                 <button class="btn" type="button" id="refreshWhatsApp">Regenerar texto</button>
               </div>
             </div>
@@ -2033,6 +2159,7 @@
                 <div class="panel-body">
                   <div class="shared-odontogram">
                     <strong id="sharedToothHeadline">Pieza 21</strong>
+                    <div class="shared-dental-map" id="sharedDentalMap" aria-label="Odontograma reflejado en la orden"></div>
                     <div class="mini-teeth" id="sharedTeethChips"></div>
                   </div>
                 </div>
@@ -2074,7 +2201,12 @@
                 <button class="btn success" type="button" onclick="showToast('Recepcion confirmada por el laboratorio')">Confirmar recepcion</button>
                 <button class="btn warning" type="button" onclick="showToast('Propuesta de nueva fecha simulada')">Proponer otra fecha</button>
                 <button class="btn" type="button" onclick="showToast('Solicitud de informacion faltante simulada')">Solicitar informacion faltante</button>
-                <div class="simulated-link">https://labflow.app/orden/LF-2026-0182</div>
+                <div class="simulated-link" id="sharedOrderUrl">Link local de la orden</div>
+                <div class="order-backup-actions">
+                  <button class="btn primary" type="button" id="printOrder">Descargar / imprimir PDF</button>
+                  <button class="btn" type="button" id="copySharedOrderLink">Copiar link compartible</button>
+                  <p class="print-helper">El respaldo usa la funcion de impresion del navegador. Para PDF, elegir "Guardar como PDF" en el dialogo de impresion.</p>
+                </div>
               </div>
             </aside>
           </div>
@@ -2283,7 +2415,7 @@
     const views = document.querySelectorAll('.view');
     const toast = document.querySelector('#toast');
 
-    function navigate(target) {
+    function navigate(target, options = {}) {
       views.forEach(view => view.classList.toggle('active', view.id === target));
       document.querySelectorAll('.nav button, .mobile-tabs button').forEach(button => {
         button.classList.toggle('active', button.dataset.target === target);
@@ -2295,12 +2427,16 @@
         subtitles.textContent = active.dataset.subtitle;
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+
+      if (options.syncHash) {
+        history.replaceState(null, '', `#${target}`);
+      }
     }
 
     navButtons.forEach(button => {
       button.addEventListener('click', () => {
         const target = button.dataset.target;
-        if (target) navigate(target);
+        if (target) navigate(target, { syncHash: target === 'shared-order' });
       });
     });
 
@@ -2578,10 +2714,16 @@
     const whatsappMessage = document.querySelector('#whatsappMessage');
     const shareWhatsApp = document.querySelector('#shareWhatsApp');
     const copyWhatsApp = document.querySelector('#copyWhatsApp');
+    const copyOrderLink = document.querySelector('#copyOrderLink');
+    const copySharedOrderLink = document.querySelector('#copySharedOrderLink');
     const refreshWhatsApp = document.querySelector('#refreshWhatsApp');
     const labWhatsapp = document.querySelector('#labWhatsapp');
     const waPreviewSummary = document.querySelector('#waPreviewSummary');
+    const waOrderLink = document.querySelector('#waOrderLink');
     const openSharedOrderLink = document.querySelector('#openSharedOrderLink');
+    const sharedOrderUrl = document.querySelector('#sharedOrderUrl');
+    const sharedDentalMap = document.querySelector('#sharedDentalMap');
+    const printOrder = document.querySelector('#printOrder');
     let whatsappManuallyEdited = false;
     const orderFields = ['patient', 'clinic', 'lab-dest', 'work-type', 'tooth', 'material', 'color', 'date', 'notes']
       .map(id => document.getElementById(id))
@@ -2598,6 +2740,11 @@
       return `${day}/${month}/${year}`;
     }
 
+    function orderLink() {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}#shared-order`;
+    }
+
     function buildWhatsAppMessage() {
       return [
         'Hola, te envie una nueva orden de laboratorio por LabFlow.',
@@ -2608,7 +2755,7 @@
         `Entrega requerida: ${formattedDate(fieldValue('date'))}`,
         '',
         'Puedes revisar la orden completa, adjuntos y observaciones aqui:',
-        'https://labflow.app/orden/LF-2026-0182',
+        orderLink(),
         '',
         'Quedo atento/a a confirmacion de recepcion.'
       ].join('\n');
@@ -2625,6 +2772,31 @@
       if (element) element.textContent = value || 'Por completar';
     }
 
+    function renderSharedDentalMap(teeth) {
+      if (!sharedDentalMap) return;
+      const selected = new Set(teeth);
+      sharedDentalMap.innerHTML = dentalArches.map(arch => `
+        <section class="shared-dental-arch ${arch.className}">
+          <div class="arch-title">${arch.title}</div>
+          ${arch.teeth.map((tooth, index) => {
+            const position = toothPosition(index, arch.teeth.length, arch.className);
+            return `
+              <span class="shared-tooth ${selected.has(tooth) ? 'selected' : ''}" style="--x: ${position.x}; --y: ${position.y};">
+                ${toothSvg(tooth)}
+                <span class="tooth-number">${tooth}</span>
+              </span>
+            `;
+          }).join('')}
+        </section>
+      `).join('');
+    }
+
+    function updateOrderLinks() {
+      const link = orderLink();
+      if (waOrderLink) waOrderLink.textContent = link;
+      if (sharedOrderUrl) sharedOrderUrl.textContent = link;
+    }
+
     function updateSharedOrder() {
       setText('sharedPatient', fieldValue('patient'));
       setText('sharedClinic', fieldValue('clinic'));
@@ -2638,6 +2810,7 @@
       setText('sharedToothHeadline', fieldValue('tooth') || 'Sin pieza especifica');
 
       const teeth = selectedTeethList();
+      renderSharedDentalMap(teeth);
       const chips = document.getElementById('sharedTeethChips');
       const count = document.getElementById('sharedTeethCount');
       if (chips) {
@@ -2648,6 +2821,7 @@
       if (count) {
         count.textContent = teeth.length === 1 ? '1 pieza' : `${teeth.length} piezas`;
       }
+      updateOrderLinks();
     }
 
     function updateWhatsAppVisualPreview() {
@@ -2703,7 +2877,7 @@
     if (openSharedOrderLink) {
       openSharedOrderLink.addEventListener('click', () => {
         updateSharedOrder();
-        navigate('shared-order');
+        navigate('shared-order', { syncHash: true });
         showToast('Link de WhatsApp abierto: orden completa en LabFlow');
       });
     }
@@ -2731,9 +2905,53 @@
       });
     }
 
+    async function copyText(text, successMessage) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMessage);
+      } catch {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand('copy');
+        helper.remove();
+        showToast(successMessage);
+      }
+    }
+
+    [copyOrderLink, copySharedOrderLink].forEach(button => {
+      if (!button) return;
+      button.addEventListener('click', () => {
+        updateSharedOrder();
+        copyText(orderLink(), 'Link de orden copiado');
+      });
+    });
+
+    if (printOrder) {
+      printOrder.addEventListener('click', () => {
+        updateSharedOrder();
+        navigate('shared-order', { syncHash: true });
+        document.body.classList.add('printing-order');
+        window.print();
+      });
+    }
+
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('printing-order');
+    });
+
     updateWhatsAppPreview();
     updateSharedOrder();
     updateWhatsAppVisualPreview();
+
+    if (window.location.hash === '#shared-order') {
+      updateSharedOrder();
+      navigate('shared-order');
+    }
 
     const search = document.querySelector('#workSearch');
     const rows = document.querySelectorAll('#worksTable tr');

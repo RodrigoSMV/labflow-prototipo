@@ -59,3 +59,25 @@ Razon:
 
 - El foco actual es validar el concepto: solicitud clara, aviso por WhatsApp y orden completa en LabFlow.
 
+## Decision 6 - `index.html` raiz como fuente canonica
+
+Desde 2026-07-09, el archivo maestro del prototipo es `index.html` en la raiz del proyecto.
+
+Las demas copias HTML deben tratarse como derivadas:
+
+- `prototipo-clinica-laboratorio-dental.html`
+- `outputs/index.html`
+- `outputs/prototipo-clinica-laboratorio-dental.html`
+- copias equivalentes dentro de `github-push-labflow/`
+
+Razon:
+
+- La version de raiz contiene el flujo actualizado donde WhatsApp solo avisa y la orden compartible vive en LabFlow.
+- Evita seguir trabajando sobre versiones antiguas o divergentes.
+- Mantiene Render alineado con el archivo que debe servir desde la raiz del repositorio.
+
+Regla de mantenimiento:
+
+- Editar primero `index.html` raiz.
+- Despues sincronizar las copias secundarias necesarias.
+- No usar `outputs/` como fuente editable principal.

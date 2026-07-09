@@ -38,8 +38,11 @@ LabFlow propone que la orden viva en una plataforma simple y que WhatsApp se use
 - Detalle de trabajo.
 - Vista laboratorio / orden compartible.
 - Panel de aviso por WhatsApp.
-- Mensaje de WhatsApp con resumen y link simulado.
+- Mensaje de WhatsApp con resumen y link navegable a la orden compartible del prototipo.
 - Simulacion visual de clic en el link de WhatsApp.
+- Botones para copiar el link de la orden.
+- Orden compartible con odontograma visual reflejando las piezas seleccionadas.
+- Respaldo imprimible / descargable como PDF desde la orden compartible.
 - Botones simulados para el laboratorio.
 - Diseno optimizado para mobile.
 - Logo y marca LabFlow.
@@ -58,18 +61,27 @@ LabFlow propone que la orden viva en una plataforma simple y que WhatsApp se use
 
 En esta carpeta de trabajo:
 
-- `outputs/index.html`
-- `outputs/prototipo-clinica-laboratorio-dental.html`
-- `outputs/assets/`
+- `index.html` - archivo maestro y unica fuente editable del prototipo.
+- `prototipo-clinica-laboratorio-dental.html` - copia sincronizada desde `index.html`.
+- `outputs/index.html` - copia sincronizada desde `index.html`; no editar directamente.
+- `outputs/prototipo-clinica-laboratorio-dental.html` - copia sincronizada desde `index.html`; no editar directamente.
+- `assets/` - recursos visuales usados por la fuente canonica.
+- `outputs/assets/` - copia sincronizada de recursos para demo/compatibilidad.
 - `README.md`
 - `docs/roadmap.md`
 - `docs/decisiones.md`
 
 En el clon conectado a GitHub dentro de esta sesion:
 
-- `work/github-push-labflow/index.html`
-- `work/github-push-labflow/prototipo-clinica-laboratorio-dental.html`
-- `work/github-push-labflow/assets/`
+- `github-push-labflow/index.html`
+- `github-push-labflow/prototipo-clinica-laboratorio-dental.html`
+- `github-push-labflow/assets/`
+
+## Fuente canonica y mantenimiento
+
+Desde 2026-07-09, la fuente canonica es `index.html` en la raiz del proyecto.
+
+Cualquier cambio futuro debe hacerse primero en ese archivo. Las demas copias existen solo para compatibilidad, demo o despliegue y deben sincronizarse despues. `outputs/` no es la fuente editable principal.
 
 ## Repositorio y sitio publico
 
@@ -77,6 +89,7 @@ En el clon conectado a GitHub dentro de esta sesion:
 - Rama: `main`
 - Sitio Render: https://labflow-prototipo.onrender.com
 - Ultimo commit funcional conocido antes del traspaso: `65a9397` - `Simular link de orden en WhatsApp`
+- Render debe servir `index.html` desde la raiz del repositorio.
 
 ## Instruccion para continuar en un nuevo chat
 
@@ -87,4 +100,3 @@ Pedir al nuevo chat:
 ## Recomendacion
 
 No reescribir el prototipo desde cero. Primero ordenar el proyecto, documentar decisiones y seguir validando con usuarios. La migracion a una app formal deberia hacerse solo cuando se necesiten usuarios reales, persistencia de datos, permisos, historial o integracion con envio real.
-
