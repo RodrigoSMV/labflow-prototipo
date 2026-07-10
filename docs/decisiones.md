@@ -1,10 +1,10 @@
-# Decisiones de producto - LabFlow
+﻿# Decisiones de producto - LabLink
 
 ## Decision 1 - WhatsApp como aviso, no como repositorio
 
 WhatsApp se usara solo para avisar al laboratorio que existe una nueva orden.
 
-La orden completa debe vivir en LabFlow.
+La orden completa debe vivir en LabLink.
 
 Razon:
 
@@ -57,7 +57,7 @@ Se posponen:
 
 Razon:
 
-- El foco actual es validar el concepto: solicitud clara, aviso por WhatsApp y orden completa en LabFlow.
+- El foco actual es validar el concepto: solicitud clara, aviso por WhatsApp y orden completa en LabLink.
 
 ## Decision 6 - `index.html` raiz como fuente canonica
 
@@ -72,7 +72,7 @@ Las demas copias HTML deben tratarse como derivadas:
 
 Razon:
 
-- La version de raiz contiene el flujo actualizado donde WhatsApp solo avisa y la orden compartible vive en LabFlow.
+- La version de raiz contiene el flujo actualizado donde WhatsApp solo avisa y la orden compartible vive en LabLink.
 - Evita seguir trabajando sobre versiones antiguas o divergentes.
 - Mantiene Render alineado con el archivo que debe servir desde la raiz del repositorio.
 
@@ -81,3 +81,5 @@ Regla de mantenimiento:
 - Editar primero `index.html` raiz.
 - Despues sincronizar las copias secundarias necesarias.
 - No usar `outputs/` como fuente editable principal.
+
+

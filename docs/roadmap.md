@@ -1,4 +1,4 @@
-# Roadmap - LabFlow
+﻿# Roadmap - LabLink
 
 Este roadmap separa validacion visual, formalizacion del proyecto y construccion tecnica real.
 
@@ -99,3 +99,5 @@ Funciones candidatas:
 - Solicitud de informacion faltante.
 - Propuesta de nueva fecha.
 - Historial basico de cambios.
+
+

@@ -1,8 +1,8 @@
-# Flujo de producto - LabFlow
+﻿# Flujo de producto - LabLink
 
 ## Principio
 
-WhatsApp avisa. LabFlow coordina, registra y confirma.
+WhatsApp avisa. LabLink coordina, registra y confirma.
 
 ## Flujo principal
 
@@ -10,10 +10,10 @@ WhatsApp avisa. LabFlow coordina, registra y confirma.
 2. Completa los datos clinicos y administrativos.
 3. Selecciona piezas en el odontograma o escribe manualmente una zona.
 4. Adjunta fotografias, radiografias, archivos 3D u otros documentos.
-5. Revisa el aviso de WhatsApp generado por LabFlow.
+5. Revisa el aviso de WhatsApp generado por LabLink.
 6. Comparte el aviso con el laboratorio.
 7. El laboratorio abre el link simulado.
-8. El laboratorio revisa la orden completa en LabFlow.
+8. El laboratorio revisa la orden completa en LabLink.
 9. El laboratorio confirma recepcion, propone otra fecha o solicita informacion faltante.
 10. Si necesita respaldo, puede imprimir la orden o guardarla como PDF desde el navegador.
 
@@ -22,7 +22,7 @@ WhatsApp avisa. LabFlow coordina, registra y confirma.
 - La orden no vive en WhatsApp.
 - WhatsApp solo contiene un resumen y un link.
 - El link lleva a la orden completa.
-- LabFlow es el lugar donde queda centralizada la informacion.
+- LabLink es el lugar donde queda centralizada la informacion.
 - La orden puede imprimirse o guardarse como PDF para usuarios que aun dependen de respaldo fisico o archivo local.
 
 ## Vista clinica
@@ -46,3 +46,5 @@ El laboratorio necesita:
 - Pedir informacion faltante.
 - Proponer otra fecha si no puede cumplir.
 - Descargar o imprimir la orden como respaldo operativo.
+
+

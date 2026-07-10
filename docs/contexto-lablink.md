@@ -1,14 +1,14 @@
-# Contexto de traspaso - LabFlow
+﻿# Contexto de traspaso - LabLink
 
 Fecha de traspaso: 2026-07-09
 
-## Que es LabFlow
+## Que es LabLink
 
-LabFlow es un prototipo visual de una plataforma para centralizar la comunicacion entre clinicas dentales y laboratorios protesicos.
+LabLink es un prototipo visual de una plataforma para centralizar la comunicacion entre clinicas dentales y laboratorios protesicos.
 
 El problema que busca resolver es que hoy muchas ordenes de laboratorio se gestionan de forma dispersa: WhatsApp, llamadas, correos, fotos sueltas, radiografias separadas, archivos 3D, papeles y mensajes sin trazabilidad.
 
-LabFlow propone que la orden viva en una plataforma simple y que WhatsApp se use solo como canal de aviso.
+LabLink propone que la orden viva en una plataforma simple y que WhatsApp se use solo como canal de aviso.
 
 ## Usuarios principales
 
@@ -19,9 +19,9 @@ LabFlow propone que la orden viva en una plataforma simple y que WhatsApp se use
 
 1. La clinica completa una nueva orden de laboratorio.
 2. La orden incluye datos del paciente, dentista, laboratorio, tipo de trabajo, material, color, fecha requerida, observaciones, odontograma y adjuntos.
-3. LabFlow genera una vista compartible de la orden.
+3. LabLink genera una vista compartible de la orden.
 4. WhatsApp envia un aviso breve con resumen y link simulado.
-5. Al abrir el link, el laboratorio ve la orden completa dentro de LabFlow.
+5. Al abrir el link, el laboratorio ve la orden completa dentro de LabLink.
 6. El laboratorio puede simular acciones: confirmar recepcion, proponer otra fecha o solicitar informacion faltante.
 
 ## Funciones ya implementadas en el prototipo
@@ -45,12 +45,12 @@ LabFlow propone que la orden viva en una plataforma simple y que WhatsApp se use
 - Respaldo imprimible / descargable como PDF desde la orden compartible.
 - Botones simulados para el laboratorio.
 - Diseno optimizado para mobile.
-- Logo y marca LabFlow.
+- Logo y marca LabLink.
 
 ## Decisiones importantes
 
 - WhatsApp no debe ser el repositorio principal de la orden.
-- La orden completa debe vivir en LabFlow.
+- La orden completa debe vivir en LabLink.
 - El prototipo sigue siendo estatico; no hay backend real.
 - No se debe agregar login todavia.
 - No se debe agregar chat interno todavia.
@@ -95,8 +95,10 @@ Cualquier cambio futuro debe hacerse primero en ese archivo. Las demas copias ex
 
 Pedir al nuevo chat:
 
-> Lee `docs/contexto-labflow.md`, `docs/roadmap.md` y `docs/decisiones.md`. Luego revisa la estructura del proyecto y dime si esta lista para continuar sin programar todavia.
+> Lee `docs/contexto-lablink.md`, `docs/roadmap.md` y `docs/decisiones.md`. Luego revisa la estructura del proyecto y dime si esta lista para continuar sin programar todavia.
 
 ## Recomendacion
 
 No reescribir el prototipo desde cero. Primero ordenar el proyecto, documentar decisiones y seguir validando con usuarios. La migracion a una app formal deberia hacerse solo cuando se necesiten usuarios reales, persistencia de datos, permisos, historial o integracion con envio real.
+
+

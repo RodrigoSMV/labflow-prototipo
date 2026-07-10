@@ -1,15 +1,15 @@
-# Validacion con usuarios - LabFlow
+﻿# Validacion con usuarios - LabLink
 
 Fecha de creacion: 2026-07-09
 
 ## Objetivo
 
-Validar si el prototipo actual de LabFlow se entiende, si representa un dolor real para clinicas dentales y laboratorios protesicos, y que cambios deberian priorizarse antes de construir una app real.
+Validar si el prototipo actual de LabLink se entiende, si representa un dolor real para clinicas dentales y laboratorios protesicos, y que cambios deberian priorizarse antes de construir una app real.
 
 Esta etapa no busca vender una solucion terminada ni validar tecnologia backend. Busca aprender si el flujo minimo tiene sentido:
 
 1. La clinica crea una orden.
-2. La orden completa vive en LabFlow.
+2. La orden completa vive en LabLink.
 3. WhatsApp solo avisa.
 4. El laboratorio abre el link y revisa la orden completa.
 5. El laboratorio confirma, pide informacion o propone otra fecha.
@@ -40,9 +40,9 @@ Estructura:
 
 ## Guion de apertura
 
-Estoy probando una idea llamada LabFlow. Es un prototipo visual, no una aplicacion terminada.
+Estoy probando una idea llamada LabLink. Es un prototipo visual, no una aplicacion terminada.
 
-La idea es ordenar la comunicacion entre clinicas dentales y laboratorios protesicos. Hoy muchas ordenes quedan mezcladas entre WhatsApp, llamadas, correos, fotos, archivos y papeles. En LabFlow, la orden completa vive en una plataforma y WhatsApp se usa solo para avisar.
+La idea es ordenar la comunicacion entre clinicas dentales y laboratorios protesicos. Hoy muchas ordenes quedan mezcladas entre WhatsApp, llamadas, correos, fotos, archivos y papeles. En LabLink, la orden completa vive en una plataforma y WhatsApp se usa solo para avisar.
 
 Me interesa saber si el flujo se entiende, si resolveria un problema real y que partes sobran o faltan.
 
@@ -117,10 +117,10 @@ Preguntas para laboratorios:
 
 ## Criterios de exito
 
-LabFlow avanza bien si se repiten estas senales:
+LabLink avanza bien si se repiten estas senales:
 
 - La persona entiende en menos de 2 minutos que WhatsApp solo avisa.
-- La persona puede explicar que la orden completa vive en LabFlow.
+- La persona puede explicar que la orden completa vive en LabLink.
 - La clinica reconoce un dolor real en el envio actual de ordenes.
 - El laboratorio identifica valor en recibir toda la informacion en un link.
 - El odontograma se percibe como util o al menos no bloqueante.
@@ -194,3 +194,5 @@ Despues de 5 a 8 entrevistas, ordenar los hallazgos en tres grupos:
 - App real: necesidades que solo tienen sentido con backend, usuarios, permisos, historial o archivos persistentes.
 
 No convertir una sugerencia aislada en feature nueva. Priorizar solo problemas repetidos o bloqueos claros del flujo principal.
+
+
