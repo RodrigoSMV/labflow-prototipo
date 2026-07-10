@@ -277,8 +277,8 @@
       height: 100%;
       object-fit: cover;
       z-index: -2;
-      opacity: .28;
-      mix-blend-mode: luminosity;
+      opacity: .72;
+      filter: saturate(1.08) contrast(1.04);
     }
 
     .hero-banner::before {
@@ -286,8 +286,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(6,29,54,.95), rgba(6,29,54,.72) 44%, rgba(0,169,166,.18)),
-        repeating-linear-gradient(135deg, rgba(255,255,255,.08) 0 1px, transparent 1px 18px);
+        linear-gradient(90deg, rgba(6,29,54,.88), rgba(6,29,54,.54) 48%, rgba(0,169,166,.10)),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.045) 0 1px, transparent 1px 18px);
       z-index: -1;
     }
 
@@ -298,7 +298,7 @@
       top: 0;
       bottom: 0;
       width: 34%;
-      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0));
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0));
       clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
       pointer-events: none;
     }
@@ -313,13 +313,14 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      border: 1px solid rgba(0,169,166,.52);
-      background: rgba(0,169,166,.16);
+      border: 1px solid rgba(125,219,216,.8);
+      background: rgba(3,39,68,.72);
       border-radius: 8px;
       padding: 7px 10px;
       font-size: 12px;
       font-weight: 750;
       margin-bottom: 14px;
+      box-shadow: 0 10px 22px rgba(0,0,0,.18);
     }
 
     .hero-content h2 {
@@ -340,6 +341,19 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+    }
+
+    .hero-actions .btn {
+      border-color: rgba(255,255,255,.72);
+      background: rgba(255,255,255,.94);
+      color: #06233f;
+      box-shadow: 0 14px 30px rgba(0,0,0,.22);
+    }
+
+    .hero-actions .btn.primary {
+      border-color: rgba(0,169,166,.95);
+      background: linear-gradient(135deg, #008f9a, #00b7b2);
+      color: #ffffff;
     }
 
     .metrics {
